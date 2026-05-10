@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="zh-CN" xmlns:th="http://www.thymeleaf.org">
+<body>
+<aside class="app-sidebar d-none d-lg-flex" th:fragment="sidebar(active)">
+    <div class="sidebar-profile" th:if="${session.LOGIN_USER != null}">
+        <div class="profile-avatar" th:text="${#strings.substring(session.LOGIN_USER.realName, 0, 1)}">用</div>
+        <div>
+            <strong th:text="${session.LOGIN_USER.realName}">用户</strong>
+            <span th:text="${session.LOGIN_USER.roleLabel}">角色</span>
+        </div>
+    </div>
+    <nav class="sidebar-menu" th:if="${session.LOGIN_USER != null}">
+        <a th:if="${session.LOGIN_USER.role == 'ADMIN'}" th:classappend="${active == 'index'} ? 'active'" th:href="@{/admin/index}"><i class="bi bi-speedometer2"></i>首页</a>
+        <a th:if="${session.LOGIN_USER.role == 'ADMIN'}" th:classappend="${active == 'users'} ? 'active'" th:href="@{/admin/users}"><i class="bi bi-people"></i>用户管理</a>
+        <a th:if="${session.LOGIN_USER.role == 'ADMIN'}" th:classappend="${active == 'patients'} ? 'active'" th:href="@{/admin/patients}"><i class="bi bi-person-vcard"></i>患者管理</a>
+        <a th:if="${session.LOGIN_USER.role == 'ADMIN'}" th:classappend="${active == 'plans'} ? 'active'" th:href="@{/admin/plans}"><i class="bi bi-calendar2-check"></i>随访计划</a>
+        <a th:if="${session.LOGIN_USER.role == 'ADMIN'}" th:classappend="${active == 'records'} ? 'active'" th:href="@{/admin/records}"><i class="bi bi-journal-text"></i>随访记录</a>
+        <a th:if="${session.LOGIN_USER.role == 'ADMIN'}" th:classappend="${active == 'evaluations'} ? 'active'" th:href="@{/admin/evaluations}"><i class="bi bi-clipboard2-pulse"></i>康复评估</a>
+        <a th:if="${session.LOGIN_USER.role == 'ADMIN'}" th:classappend="${active == 'feedbacks'} ? 'active'" th:href="@{/admin/feedbacks}"><i class="bi bi-chat-square-text"></i>家属反馈</a>
+        <a th:if="${session.LOGIN_USER.role == 'ADMIN'}" th:classappend="${active == 'statistics'} ? 'active'" th:href="@{/admin/statistics}"><i class="bi bi-bar-chart"></i>数据统计</a>
+
+        <a th:if="${session.LOGIN_USER.role == 'MEDICAL'}" th:classappend="${active == 'index'} ? 'active'" th:href="@{/medical/index}"><i class="bi bi-speedometer2"></i>首页</a>
+        <a th:if="${session.LOGIN_USER.role == 'MEDICAL'}" th:classappend="${active == 'patients'} ? 'active'" th:href="@{/medical/patients}"><i class="bi bi-person-vcard"></i>患者管理</a>
+        <a th:if="${session.LOGIN_USER.role == 'MEDICAL'}" th:classappend="${active == 'plans'} ? 'active'" th:href="@{/medical/plans}"><i class="bi bi-calendar2-check"></i>随访计划</a>
+        <a th:if="${session.LOGIN_USER.role == 'MEDICAL'}" th:classappend="${active == 'records'} ? 'active'" th:href="@{/medical/records}"><i class="bi bi-journal-text"></i>随访记录</a>
+        <a th:if="${session.LOGIN_USER.role == 'MEDICAL'}" th:classappend="${active == 'evaluations'} ? 'active'" th:href="@{/medical/evaluations}"><i class="bi bi-clipboard2-pulse"></i>康复评估</a>
+        <a th:if="${session.LOGIN_USER.role == 'MEDICAL'}" th:classappend="${active == 'feedbacks'} ? 'active'" th:href="@{/medical/feedbacks}"><i class="bi bi-chat-square-text"></i>家属反馈</a>
+        <a th:if="${session.LOGIN_USER.role == 'MEDICAL'}" th:classappend="${active == 'statistics'} ? 'active'" th:href="@{/medical/statistics}"><i class="bi bi-bar-chart"></i>数据统计</a>
+
+        <a th:if="${session.LOGIN_USER.role == 'FAMILY'}" th:classappend="${active == 'index'} ? 'active'" th:href="@{/family/index}"><i class="bi bi-house-heart"></i>首页</a>
+        <a th:if="${session.LOGIN_USER.role == 'FAMILY'}" th:classappend="${active == 'patient'} ? 'active'" th:href="@{/family/patient}"><i class="bi bi-person-lines-fill"></i>患者信息</a>
+        <a th:if="${session.LOGIN_USER.role == 'FAMILY'}" th:classappend="${active == 'reminders'} ? 'active'" th:href="@{/family/reminders}"><i class="bi bi-bell"></i>随访提醒</a>
+        <a th:if="${session.LOGIN_USER.role == 'FAMILY'}" th:classappend="${active == 'feedbacks'} ? 'active'" th:href="@{/family/feedbacks/add}"><i class="bi bi-send"></i>提交反馈</a>
+        <a th:if="${session.LOGIN_USER.role == 'FAMILY'}" th:classappend="${active == 'feedbacks'} ? 'active'" th:href="@{/family/feedbacks}"><i class="bi bi-chat-square-heart"></i>我的反馈</a>
+    </nav>
+</aside>
+
+<div class="offcanvas offcanvas-start" tabindex="-1" id="mobileSidebar" th:fragment="mobileSidebar(active)">
+    <div class="offcanvas-header">
+        <h5 class="offcanvas-title">系统菜单</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="offcanvas" aria-label="关闭"></button>
+    </div>
+    <div class="offcanvas-body p-0">
+        <aside class="app-sidebar mobile">
+            <div th:replace="~{fragments/sidebar :: sidebar(${active})}"></div>
+        </aside>
+    </div>
+</div>
+</body>
+</html>

@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="zh-CN" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/head :: head('随访计划表单')}"></head>
+<body>
+<div th:replace="~{fragments/navbar :: navbar}"></div>
+<div th:replace="~{fragments/sidebar :: mobileSidebar('plans')}"></div>
+<div class="app-wrapper">
+    <div th:replace="~{fragments/sidebar :: sidebar('plans')}"></div>
+    <main class="container page-shell narrow app-main">
+    <div th:replace="~{fragments/layout :: alerts}"></div>
+    <div class="page-heading"><div><h1 th:text="${plan.id == null} ? '新增随访计划' : '编辑随访计划'">计划</h1><p>计划状态超过日期仍未完成时页面自动展示为逾期。</p></div></div>
+    <section class="content-section">
+        <form th:action="@{/medical/plans/save}" method="post">
+            <input type="hidden" name="id" th:value="${plan.id}">
+            <div class="mb-3"><label class="form-label">患者</label><select class="form-select" name="patientId" required><option value="">请选择</option><option th:each="p : ${patients}" th:value="${p.id}" th:text="${p.name}" th:selected="${plan.patientId == p.id}"></option></select></div>
+            <div class="mb-3"><label class="form-label">计划日期</label><input class="form-control" type="date" name="planDate" th:value="${plan.planDate}" required></div>
+            <div class="mb-3"><label class="form-label">随访方式</label><select class="form-select" name="followupType" required><option th:each="t : ${followupTypes}" th:value="${t.key}" th:text="${t.value}" th:selected="${plan.followupType == t.key}"></option></select></div>
+            <div class="mb-3"><label class="form-label">状态</label><select class="form-select" name="status"><option value="PENDING" th:selected="${plan.status == null or plan.status == 'PENDING'}">待随访</option><option value="CANCELLED" th:selected="${plan.status == 'CANCELLED'}">已取消</option></select></div>
+            <div class="mb-3"><label class="form-label">计划内容</label><textarea class="form-control" name="planContent" rows="4" required th:text="${plan.planContent}"></textarea></div>
+            <div class="form-actions"><a class="btn btn-outline-secondary" th:href="@{/medical/plans}">返回</a><button class="btn btn-primary">保存</button></div>
+        </form>
+    </section>
+</main>
+</div>
+<div th:replace="~{fragments/scripts :: scripts}"></div>
+</body>
+</html>

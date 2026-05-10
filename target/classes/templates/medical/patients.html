@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="zh-CN" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/head :: head('患者列表')}"></head>
+<body>
+<div th:replace="~{fragments/navbar :: navbar}"></div>
+<div th:replace="~{fragments/sidebar :: mobileSidebar('patients')}"></div>
+<div class="app-wrapper">
+    <div th:replace="~{fragments/sidebar :: sidebar('patients')}"></div>
+    <main class="container-fluid page-shell app-main">
+    <div th:replace="~{fragments/layout :: alerts}"></div>
+    <div class="page-heading"><div><h1>我的患者</h1><p>查询和维护本人负责的患者档案。</p></div><a class="btn btn-primary" th:href="@{/medical/patients/add}">新增患者</a></div>
+    <section class="content-section">
+        <form class="row g-2 filter-form" method="get" th:action="@{/medical/patients}">
+            <div class="col-md-3"><input class="form-control" name="name" placeholder="姓名" th:value="${name}"></div>
+            <div class="col-md-2"><select class="form-select" name="riskLevel"><option value="">风险等级</option><option th:each="r : ${riskLevels}" th:value="${r.key}" th:text="${r.value}" th:selected="${riskLevel == r.key}"></option></select></div>
+            <div class="col-md-2"><select class="form-select" name="treatmentStatus"><option value="">治疗状态</option><option th:each="s : ${treatmentStatuses}" th:value="${s.key}" th:text="${s.value}" th:selected="${treatmentStatus == s.key}"></option></select></div>
+            <div class="col-auto"><button class="btn btn-primary">查询</button></div>
+            <div class="col-auto"><a class="btn btn-outline-secondary" th:href="@{/medical/patients}">重置</a></div>
+        </form>
+        <div class="table-responsive mt-3">
+            <table class="table table-hover align-middle">
+                <thead><tr><th>姓名</th><th>性别</th><th>年龄</th><th>身份证号</th><th>风险</th><th>状态</th><th>家属</th><th>操作</th></tr></thead>
+                <tbody>
+                <tr th:each="p : ${patients}" th:classappend="${p.riskLevel == 'HIGH'} ? 'table-danger'">
+                    <td th:text="${p.name}">患者</td><td th:text="${p.gender}">男</td><td th:text="${p.age}">30</td><td th:text="${p.idCard}">证件</td>
+                    <td><span class="badge" th:classappend="${p.riskLevel == 'HIGH'} ? 'text-bg-danger' : (${p.riskLevel == 'MEDIUM'} ? 'text-bg-warning' : 'text-bg-success')" th:text="${p.riskLevelLabel}">风险</span></td>
+                    <td th:text="${p.treatmentStatusLabel}">状态</td><td th:text="${p.familyUserName ?: '未绑定'}">家属</td>
+                    <td class="table-actions">
+                        <a class="btn btn-sm btn-outline-primary" th:href="@{/medical/patients/{id}(id=${p.id})}">详情</a>
+                        <a class="btn btn-sm btn-outline-secondary" th:href="@{/medical/patients/{id}/edit(id=${p.id})}">编辑</a>
+                        <a class="btn btn-sm btn-outline-success" th:href="@{/medical/plans/add(patientId=${p.id})}">计划</a>
+                        <a class="btn btn-sm btn-outline-info" th:href="@{/medical/evaluations/add/{id}(id=${p.id})}">评估</a>
+                    </td>
+                </tr>
+                </tbody>
+            </table>
+        </div>
+    </section>
+</main>
+</div>
+<div th:replace="~{fragments/scripts :: scripts}"></div>
+</body>
+</html>

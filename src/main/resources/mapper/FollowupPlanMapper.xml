@@ -1,0 +1,102 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "https://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.example.mental.mapper.FollowupPlanMapper">
+    <sql id="planColumns">
+        fp.*, p.name AS patient_name, p.risk_level AS risk_level, u.real_name AS medical_name
+    </sql>
+
+    <sql id="planJoin">
+        FROM followup_plan fp
+        JOIN patient p ON fp.patient_id = p.id AND p.deleted = 0
+        JOIN sys_user u ON fp.medical_id = u.id
+    </sql>
+
+    <select id="findById" resultType="FollowupPlan">
+        SELECT <include refid="planColumns"/>
+        <include refid="planJoin"/>
+        WHERE fp.id = #{id}
+    </select>
+
+    <select id="findAccessibleById" resultType="FollowupPlan">
+        SELECT <include refid="planColumns"/>
+        <include refid="planJoin"/>
+        WHERE fp.id = #{id}
+        <if test="medicalId != null">AND fp.medical_id = #{medicalId}</if>
+        <if test="familyUserId != null">AND p.family_user_id = #{familyUserId}</if>
+    </select>
+
+    <select id="findAll" resultType="FollowupPlan">
+        SELECT <include refid="planColumns"/>
+        <include refid="planJoin"/>
+        <where>
+            <if test="patientId != null">AND fp.patient_id = #{patientId}</if>
+            <if test="medicalId != null">AND fp.medical_id = #{medicalId}</if>
+            <if test="familyUserId != null">AND p.family_user_id = #{familyUserId}</if>
+            <if test="status != null and status != ''">AND fp.status = #{status}</if>
+        </where>
+        ORDER BY fp.plan_date ASC, fp.id DESC
+    </select>
+
+    <select id="findUpcoming" resultType="FollowupPlan">
+        SELECT <include refid="planColumns"/>
+        <include refid="planJoin"/>
+        WHERE fp.status = 'PENDING'
+        <if test="medicalId != null">AND fp.medical_id = #{medicalId}</if>
+        <if test="familyUserId != null">AND p.family_user_id = #{familyUserId}</if>
+        ORDER BY fp.plan_date ASC
+        LIMIT #{limit}
+    </select>
+
+    <insert id="insert" parameterType="FollowupPlan" useGeneratedKeys="true" keyProperty="id">
+        INSERT INTO followup_plan (patient_id, medical_id, plan_date, followup_type, plan_content, status)
+        VALUES (#{patientId}, #{medicalId}, #{planDate}, #{followupType}, #{planContent}, #{status})
+    </insert>
+
+    <update id="update" parameterType="FollowupPlan">
+        UPDATE followup_plan
+        SET patient_id = #{patientId},
+            medical_id = #{medicalId},
+            plan_date = #{planDate},
+            followup_type = #{followupType},
+            plan_content = #{planContent},
+            status = #{status}
+        WHERE id = #{id}
+    </update>
+
+    <update id="updateStatus">
+        UPDATE followup_plan SET status = #{status} WHERE id = #{id}
+    </update>
+
+    <select id="countPending" resultType="int">
+        SELECT COUNT(*) FROM followup_plan fp
+        JOIN patient p ON fp.patient_id = p.id AND p.deleted = 0
+        WHERE fp.status = 'PENDING'
+        <if test="medicalId != null">AND fp.medical_id = #{medicalId}</if>
+    </select>
+
+    <select id="countCompleted" resultType="int">
+        SELECT COUNT(*) FROM followup_plan fp
+        JOIN patient p ON fp.patient_id = p.id AND p.deleted = 0
+        WHERE fp.status = 'COMPLETED'
+        <if test="medicalId != null">AND fp.medical_id = #{medicalId}</if>
+    </select>
+
+    <select id="countOverdue" resultType="int">
+        SELECT COUNT(*) FROM followup_plan fp
+        JOIN patient p ON fp.patient_id = p.id AND p.deleted = 0
+        WHERE fp.status = 'PENDING' AND fp.plan_date &lt; #{today}
+        <if test="medicalId != null">AND fp.medical_id = #{medicalId}</if>
+    </select>
+
+    <select id="countByStatus" resultType="map">
+        SELECT
+            CASE WHEN fp.status = 'PENDING' AND fp.plan_date &lt; #{today} THEN 'OVERDUE' ELSE fp.status END AS name,
+            COUNT(*) AS value
+        FROM followup_plan fp
+        JOIN patient p ON fp.patient_id = p.id AND p.deleted = 0
+        WHERE 1 = 1
+        <if test="medicalId != null">AND fp.medical_id = #{medicalId}</if>
+        GROUP BY CASE WHEN fp.status = 'PENDING' AND fp.plan_date &lt; #{today} THEN 'OVERDUE' ELSE fp.status END
+    </select>
+</mapper>

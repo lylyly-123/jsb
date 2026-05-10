@@ -1,0 +1,836 @@
+
+  .   ____          _            __ _ _
+ /\\ / ___'_ __ _ _(_)_ __  __ _ \ \ \ \
+( ( )\___ | '_ | '_| | '_ \/ _` | \ \ \ \
+ \\/  ___)| |_)| | | | | || (_| |  ) ) ) )
+  '  |____| .__|_| |_|_| |_\__, | / / / /
+ =========|_|==============|___/=/_/_/_/
+
+ :: Spring Boot ::                (v3.3.5)
+
+2026-04-23T19:23:34.527+08:00  INFO 14700 --- [mental-followup-system] [           main] c.e.mental.MentalFollowupApplication     : Starting MentalFollowupApplication v1.0.0 using Java 17.0.7 with PID 14700 (C:\Users\李勇\Desktop\新建文件夹\target\mental-followup-system-1.0.0.jar started by 李勇 in C:\Users\李勇\Desktop\新建文件夹)
+2026-04-23T19:23:34.530+08:00  INFO 14700 --- [mental-followup-system] [           main] c.e.mental.MentalFollowupApplication     : No active profile set, falling back to 1 default profile: "default"
+2026-04-23T19:23:35.689+08:00  INFO 14700 --- [mental-followup-system] [           main] o.s.b.w.embedded.tomcat.TomcatWebServer  : Tomcat initialized with port 8080 (http)
+2026-04-23T19:23:35.705+08:00  INFO 14700 --- [mental-followup-system] [           main] o.apache.catalina.core.StandardService   : Starting service [Tomcat]
+2026-04-23T19:23:35.705+08:00  INFO 14700 --- [mental-followup-system] [           main] o.apache.catalina.core.StandardEngine    : Starting Servlet engine: [Apache Tomcat/10.1.31]
+2026-04-23T19:23:35.750+08:00  INFO 14700 --- [mental-followup-system] [           main] o.a.c.c.C.[Tomcat].[localhost].[/]       : Initializing Spring embedded WebApplicationContext
+2026-04-23T19:23:35.752+08:00  INFO 14700 --- [mental-followup-system] [           main] w.s.c.ServletWebServerApplicationContext : Root WebApplicationContext: initialization completed in 1182 ms
+Logging initialized using 'class org.apache.ibatis.logging.stdout.StdOutImpl' adapter.
+2026-04-23T19:23:36.843+08:00  INFO 14700 --- [mental-followup-system] [           main] o.s.b.w.embedded.tomcat.TomcatWebServer  : Tomcat started on port 8080 (http) with context path '/'
+2026-04-23T19:23:36.866+08:00  INFO 14700 --- [mental-followup-system] [           main] c.e.mental.MentalFollowupApplication     : Started MentalFollowupApplication in 2.721 seconds (process running for 3.184)
+2026-04-23T19:23:39.513+08:00  INFO 14700 --- [mental-followup-system] [nio-8080-exec-1] o.a.c.c.C.[Tomcat].[localhost].[/]       : Initializing Spring DispatcherServlet 'dispatcherServlet'
+2026-04-23T19:23:39.515+08:00  INFO 14700 --- [mental-followup-system] [nio-8080-exec-1] o.s.web.servlet.DispatcherServlet        : Initializing Servlet 'dispatcherServlet'
+2026-04-23T19:23:39.516+08:00  INFO 14700 --- [mental-followup-system] [nio-8080-exec-1] o.s.web.servlet.DispatcherServlet        : Completed initialization in 1 ms
+Creating a new SqlSession
+SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@4588596e] was not registered for synchronization because synchronization is not active
+2026-04-23T19:23:48.222+08:00  INFO 14700 --- [mental-followup-system] [nio-8080-exec-1] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Starting...
+2026-04-23T19:23:48.476+08:00  INFO 14700 --- [mental-followup-system] [nio-8080-exec-1] com.zaxxer.hikari.pool.HikariPool        : HikariPool-1 - Added connection com.mysql.cj.jdbc.ConnectionImpl@1509001b
+2026-04-23T19:23:48.478+08:00  INFO 14700 --- [mental-followup-system] [nio-8080-exec-1] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Start completed.
+JDBC Connection [HikariProxyConnection@1732197800 wrapping com.mysql.cj.jdbc.ConnectionImpl@1509001b] will not be managed by Spring
+==>  Preparing: SELECT * FROM sys_user WHERE username = ?
+==> Parameters: admin(String)
+<==    Columns: id, username, password_hash, real_name, role, phone, email, status, created_at, updated_at
+<==        Row: 1, admin, 240be518fabd2724ddb6f04eeb1da5967448d7e831c08c8fa822809f74c720a9, 系统管理员, ADMIN, 13800000000, admin@example.com, 1, 2026-04-22 21:02:55, 2026-04-22 21:03:20
+<==      Total: 1
+Closing non transactional SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@4588596e]
+Creating a new SqlSession
+SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@7066a6c8] was not registered for synchronization because synchronization is not active
+JDBC Connection [HikariProxyConnection@605082475 wrapping com.mysql.cj.jdbc.ConnectionImpl@1509001b] will not be managed by Spring
+==>  Preparing: SELECT COUNT(*) FROM patient WHERE deleted = 0
+==> Parameters: 
+<==    Columns: COUNT(*)
+<==        Row: 6
+<==      Total: 1
+Closing non transactional SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@7066a6c8]
+Creating a new SqlSession
+SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@b808971] was not registered for synchronization because synchronization is not active
+JDBC Connection [HikariProxyConnection@2146072334 wrapping com.mysql.cj.jdbc.ConnectionImpl@1509001b] will not be managed by Spring
+==>  Preparing: SELECT COUNT(*) FROM patient WHERE deleted = 0 AND risk_level = 'HIGH'
+==> Parameters: 
+<==    Columns: COUNT(*)
+<==        Row: 3
+<==      Total: 1
+Closing non transactional SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@b808971]
+Creating a new SqlSession
+SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@56d8509d] was not registered for synchronization because synchronization is not active
+JDBC Connection [HikariProxyConnection@1495044150 wrapping com.mysql.cj.jdbc.ConnectionImpl@1509001b] will not be managed by Spring
+==>  Preparing: SELECT COUNT(*) FROM followup_plan fp JOIN patient p ON fp.patient_id = p.id AND p.deleted = 0 WHERE fp.status = 'PENDING'
+==> Parameters: 
+<==    Columns: COUNT(*)
+<==        Row: 4
+<==      Total: 1
+Closing non transactional SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@56d8509d]
+Creating a new SqlSession
+SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@b3c1191] was not registered for synchronization because synchronization is not active
+JDBC Connection [HikariProxyConnection@536143059 wrapping com.mysql.cj.jdbc.ConnectionImpl@1509001b] will not be managed by Spring
+==>  Preparing: SELECT COUNT(*) FROM followup_plan fp JOIN patient p ON fp.patient_id = p.id AND p.deleted = 0 WHERE fp.status = 'COMPLETED'
+==> Parameters: 
+<==    Columns: COUNT(*)
+<==        Row: 5
+<==      Total: 1
+Closing non transactional SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@b3c1191]
+Creating a new SqlSession
+SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@41a57253] was not registered for synchronization because synchronization is not active
+JDBC Connection [HikariProxyConnection@712917871 wrapping com.mysql.cj.jdbc.ConnectionImpl@1509001b] will not be managed by Spring
+==>  Preparing: SELECT COUNT(*) FROM followup_plan fp JOIN patient p ON fp.patient_id = p.id AND p.deleted = 0 WHERE fp.status = 'PENDING' AND fp.plan_date < ?
+==> Parameters: 2026-04-23(LocalDate)
+<==    Columns: COUNT(*)
+<==        Row: 1
+<==      Total: 1
+Closing non transactional SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@41a57253]
+Creating a new SqlSession
+SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@e681d26] was not registered for synchronization because synchronization is not active
+JDBC Connection [HikariProxyConnection@1052323809 wrapping com.mysql.cj.jdbc.ConnectionImpl@1509001b] will not be managed by Spring
+==>  Preparing: SELECT COUNT(*) FROM followup_record fr JOIN patient p ON fr.patient_id = p.id AND p.deleted = 0 WHERE fr.followup_date >= ?
+==> Parameters: 2026-04-17(LocalDate)
+<==    Columns: COUNT(*)
+<==        Row: 1
+<==      Total: 1
+Closing non transactional SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@e681d26]
+Creating a new SqlSession
+SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@11a62977] was not registered for synchronization because synchronization is not active
+JDBC Connection [HikariProxyConnection@1609144136 wrapping com.mysql.cj.jdbc.ConnectionImpl@1509001b] will not be managed by Spring
+==>  Preparing: SELECT risk_level AS name, COUNT(*) AS value FROM patient WHERE deleted = 0 GROUP BY risk_level
+==> Parameters: 
+<==    Columns: name, value
+<==        Row: HIGH, 3
+<==        Row: LOW, 1
+<==        Row: MEDIUM, 2
+<==      Total: 3
+Closing non transactional SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@11a62977]
+Creating a new SqlSession
+SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@3a5596bd] was not registered for synchronization because synchronization is not active
+JDBC Connection [HikariProxyConnection@874456367 wrapping com.mysql.cj.jdbc.ConnectionImpl@1509001b] will not be managed by Spring
+==>  Preparing: SELECT CASE WHEN fp.status = 'PENDING' AND fp.plan_date < ? THEN 'OVERDUE' ELSE fp.status END AS name, COUNT(*) AS value FROM followup_plan fp JOIN patient p ON fp.patient_id = p.id AND p.deleted = 0 WHERE 1 = 1 GROUP BY CASE WHEN fp.status = 'PENDING' AND fp.plan_date < ? THEN 'OVERDUE' ELSE fp.status END
+==> Parameters: 2026-04-23(LocalDate), 2026-04-23(LocalDate)
+<==    Columns: name, value
+<==        Row: COMPLETED, 5
+<==        Row: PENDING, 3
+<==        Row: OVERDUE, 1
+<==      Total: 3
+Closing non transactional SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@3a5596bd]
+Creating a new SqlSession
+SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@1d4ebafa] was not registered for synchronization because synchronization is not active
+JDBC Connection [HikariProxyConnection@188233616 wrapping com.mysql.cj.jdbc.ConnectionImpl@1509001b] will not be managed by Spring
+==>  Preparing: SELECT DATE_FORMAT(fr.followup_date, '%Y-%m-%d') AS name, COUNT(*) AS value FROM followup_record fr JOIN patient p ON fr.patient_id = p.id AND p.deleted = 0 WHERE fr.followup_date >= ? GROUP BY DATE_FORMAT(fr.followup_date, '%Y-%m-%d') ORDER BY name ASC
+==> Parameters: 2026-04-17(LocalDate)
+<==    Columns: name, value
+<==        Row: 2026-04-17, 1
+<==      Total: 1
+Closing non transactional SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@1d4ebafa]
+Creating a new SqlSession
+SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@43bb58eb] was not registered for synchronization because synchronization is not active
+JDBC Connection [HikariProxyConnection@524847724 wrapping com.mysql.cj.jdbc.ConnectionImpl@1509001b] will not be managed by Spring
+==>  Preparing: SELECT fp.*, p.name AS patient_name, p.risk_level AS risk_level, u.real_name AS medical_name FROM followup_plan fp JOIN patient p ON fp.patient_id = p.id AND p.deleted = 0 JOIN sys_user u ON fp.medical_id = u.id WHERE fp.status = 'PENDING' ORDER BY fp.plan_date ASC LIMIT ?
+==> Parameters: 6(Integer)
+<==    Columns: id, patient_id, medical_id, plan_date, followup_type, plan_content, status, created_at, updated_at, patient_name, risk_level, medical_name
+<==        Row: 3, 3, 2, 2026-04-20, ONLINE, 线上了解社区活动参与情况, PENDING, 2026-04-22 21:02:55, 2026-04-22 21:02:55, 王强, LOW, 李医生
+<==        Row: 4, 4, 3, 2026-04-23, HOME_VISIT, 入户了解睡眠和异常行为情况, PENDING, 2026-04-22 21:02:55, 2026-04-22 21:02:55, 赵敏, HIGH, 王护士
+<==        Row: 9, 6, 6, 2026-04-23, HOME_VISIT, 无, PENDING, 2026-04-22 21:34:55, 2026-04-22 21:34:55, 小王涛, HIGH, 王涛
+<==        Row: 2, 2, 2, 2026-04-24, OUTPATIENT, 门诊复查前随访提醒, PENDING, 2026-04-22 21:02:55, 2026-04-22 21:02:55, 李华, MEDIUM, 李医生
+<==      Total: 4
+Closing non transactional SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@43bb58eb]
+Creating a new SqlSession
+SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@e0b5bc9] was not registered for synchronization because synchronization is not active
+JDBC Connection [HikariProxyConnection@1618639325 wrapping com.mysql.cj.jdbc.ConnectionImpl@1509001b] will not be managed by Spring
+==>  Preparing: SELECT * FROM sys_user ORDER BY id ASC
+==> Parameters: 
+<==    Columns: id, username, password_hash, real_name, role, phone, email, status, created_at, updated_at
+<==        Row: 1, admin, 240be518fabd2724ddb6f04eeb1da5967448d7e831c08c8fa822809f74c720a9, 系统管理员, ADMIN, 13800000000, admin@example.com, 1, 2026-04-22 21:02:55, 2026-04-22 21:03:20
+<==        Row: 2, doctor01, 240be518fabd2724ddb6f04eeb1da5967448d7e831c08c8fa822809f74c720a9, 李医生, MEDICAL, 13800000001, doctor01@example.com, 1, 2026-04-22 21:02:55, 2026-04-22 21:02:55
+<==        Row: 3, doctor02, 240be518fabd2724ddb6f04eeb1da5967448d7e831c08c8fa822809f74c720a9, 王护士, MEDICAL, 13800000002, doctor02@example.com, 1, 2026-04-22 21:02:55, 2026-04-22 21:02:55
+<==        Row: 4, family01, 240be518fabd2724ddb6f04eeb1da5967448d7e831c08c8fa822809f74c720a9, 张家属, FAMILY, 13800000003, family01@example.com, 1, 2026-04-22 21:02:55, 2026-04-22 21:02:55
+<==        Row: 5, family02, 240be518fabd2724ddb6f04eeb1da5967448d7e831c08c8fa822809f74c720a9, 刘家属, FAMILY, 13800000004, family02@example.com, 1, 2026-04-22 21:02:55, 2026-04-22 21:02:55
+<==        Row: 6, 123, $2a$10$3dJt9.8a4Hb4uQ3utEXvwe9UvG.XP1c5i2iVeJVHgZ4xdAwR2U21S, 王涛, MEDICAL, 123, 132@13, 1, 2026-04-22 21:04:51, 2026-04-22 21:04:51
+<==        Row: 7, 213, $2a$10$k.U6KBJrLgFM.j55IGMqquM.cMpeXk/cV3kYunr0l9Y/PQX7us.7O, 小王涛, FAMILY, 2121212121, 213@213, 1, 2026-04-22 21:32:16, 2026-04-22 21:32:16
+<==      Total: 7
+Closing non transactional SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@e0b5bc9]
+Creating a new SqlSession
+SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@593b6192] was not registered for synchronization because synchronization is not active
+JDBC Connection [HikariProxyConnection@1650475018 wrapping com.mysql.cj.jdbc.ConnectionImpl@1509001b] will not be managed by Spring
+==>  Preparing: SELECT p.*, m.real_name AS responsible_medical_name, f.real_name AS family_user_name FROM patient p LEFT JOIN sys_user m ON p.responsible_medical_id = m.id LEFT JOIN sys_user f ON p.family_user_id = f.id WHERE p.deleted = 0 ORDER BY FIELD(p.risk_level, 'HIGH', 'MEDIUM', 'LOW'), p.updated_at DESC
+==> Parameters: 
+<==    Columns: id, name, gender, age, id_card, phone, guardian_name, guardian_phone, address, diagnosis_type, risk_level, treatment_status, responsible_medical_id, family_user_id, remark, deleted, created_at, updated_at, responsible_medical_name, family_user_name
+<==        Row: 6, 小王涛, 男, 18, 123465879, 137137, 李勇, 123465498798, 无, 精神病, HIGH, FOLLOWING, 6, 7, 无, 0, 2026-04-22 21:34:40, 2026-04-22 21:34:40, 王涛, 小王涛
+<==        Row: 1, 张明, 男, 35, 110101198901010011, 13900000001, 张家属, 13800000003, 和平社区一号楼, 精神分裂症康复期, HIGH, FOLLOWING, 2, 4, 需重点关注服药规律, 0, 2026-04-22 21:02:55, 2026-04-22 21:02:55, 李医生, 张家属
+<==        Row: 4, 赵敏, 女, 50, 110101197401010044, 13900000004, 刘家属, 13800000004, 新城社区四号楼, 精神分裂症康复期, HIGH, WARNING, 3, 5, 睡眠波动，需定期随访, 0, 2026-04-22 21:02:55, 2026-04-22 21:02:55, 王护士, 刘家属
+<==        Row: 2, 李华, 女, 42, 110101198201010022, 13900000002, 李父, 13911110002, 康宁街道二号院, 双相情感障碍康复期, MEDIUM, STABLE, 2, null, 近期情绪平稳, 0, 2026-04-22 21:02:55, 2026-04-22 21:02:55, 李医生, null
+<==        Row: 5, 陈刚, 男, 47, 110101197701010055, 13900000005, 陈妻, 13911110005, 健康路五号院, 抑郁障碍康复期, MEDIUM, FOLLOWING, 3, null, 家属配合度较好, 0, 2026-04-22 21:02:55, 2026-04-22 21:02:55, 王护士, null
+<==        Row: 3, 王强, 男, 29, 110101199501010033, 13900000003, 王母, 13911110003, 阳光小区三号楼, 精神障碍康复随访, LOW, STABLE, 2, null, 能够正常参加社区活动, 0, 2026-04-22 21:02:55, 2026-04-22 21:02:55, 李医生, null
+<==      Total: 6
+Closing non transactional SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@593b6192]
+Creating a new SqlSession
+SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@5a58fc3e] was not registered for synchronization because synchronization is not active
+JDBC Connection [HikariProxyConnection@58631052 wrapping com.mysql.cj.jdbc.ConnectionImpl@1509001b] will not be managed by Spring
+==>  Preparing: SELECT * FROM sys_user WHERE role = ? AND status = 1 ORDER BY real_name ASC
+==> Parameters: MEDICAL(String)
+<==    Columns: id, username, password_hash, real_name, role, phone, email, status, created_at, updated_at
+<==        Row: 2, doctor01, 240be518fabd2724ddb6f04eeb1da5967448d7e831c08c8fa822809f74c720a9, 李医生, MEDICAL, 13800000001, doctor01@example.com, 1, 2026-04-22 21:02:55, 2026-04-22 21:02:55
+<==        Row: 3, doctor02, 240be518fabd2724ddb6f04eeb1da5967448d7e831c08c8fa822809f74c720a9, 王护士, MEDICAL, 13800000002, doctor02@example.com, 1, 2026-04-22 21:02:55, 2026-04-22 21:02:55
+<==        Row: 6, 123, $2a$10$3dJt9.8a4Hb4uQ3utEXvwe9UvG.XP1c5i2iVeJVHgZ4xdAwR2U21S, 王涛, MEDICAL, 123, 132@13, 1, 2026-04-22 21:04:51, 2026-04-22 21:04:51
+<==      Total: 3
+Closing non transactional SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@5a58fc3e]
+Creating a new SqlSession
+SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@60eb7510] was not registered for synchronization because synchronization is not active
+JDBC Connection [HikariProxyConnection@2110774335 wrapping com.mysql.cj.jdbc.ConnectionImpl@1509001b] will not be managed by Spring
+==>  Preparing: SELECT * FROM sys_user WHERE role = ? AND status = 1 ORDER BY real_name ASC
+==> Parameters: FAMILY(String)
+<==    Columns: id, username, password_hash, real_name, role, phone, email, status, created_at, updated_at
+<==        Row: 5, family02, 240be518fabd2724ddb6f04eeb1da5967448d7e831c08c8fa822809f74c720a9, 刘家属, FAMILY, 13800000004, family02@example.com, 1, 2026-04-22 21:02:55, 2026-04-22 21:02:55
+<==        Row: 7, 213, $2a$10$k.U6KBJrLgFM.j55IGMqquM.cMpeXk/cV3kYunr0l9Y/PQX7us.7O, 小王涛, FAMILY, 2121212121, 213@213, 1, 2026-04-22 21:32:16, 2026-04-22 21:32:16
+<==        Row: 4, family01, 240be518fabd2724ddb6f04eeb1da5967448d7e831c08c8fa822809f74c720a9, 张家属, FAMILY, 13800000003, family01@example.com, 1, 2026-04-22 21:02:55, 2026-04-22 21:02:55
+<==      Total: 3
+Closing non transactional SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@60eb7510]
+Creating a new SqlSession
+SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@28256bc0] was not registered for synchronization because synchronization is not active
+JDBC Connection [HikariProxyConnection@2063000669 wrapping com.mysql.cj.jdbc.ConnectionImpl@1509001b] will not be managed by Spring
+==>  Preparing: SELECT fp.*, p.name AS patient_name, p.risk_level AS risk_level, u.real_name AS medical_name FROM followup_plan fp JOIN patient p ON fp.patient_id = p.id AND p.deleted = 0 JOIN sys_user u ON fp.medical_id = u.id ORDER BY fp.plan_date ASC, fp.id DESC
+==> Parameters: 
+<==    Columns: id, patient_id, medical_id, plan_date, followup_type, plan_content, status, created_at, updated_at, patient_name, risk_level, medical_name
+<==        Row: 8, 3, 2, 2026-03-23, ONLINE, 线上随访社区活动情况, COMPLETED, 2026-04-22 21:02:55, 2026-04-22 21:02:55, 王强, LOW, 李医生
+<==        Row: 7, 4, 3, 2026-04-02, HOME_VISIT, 入户观察睡眠和行为, COMPLETED, 2026-04-22 21:02:55, 2026-04-22 21:02:55, 赵敏, HIGH, 王护士
+<==        Row: 6, 2, 2, 2026-04-10, PHONE, 电话确认稳定情况, COMPLETED, 2026-04-22 21:02:55, 2026-04-22 21:02:55, 李华, MEDIUM, 李医生
+<==        Row: 5, 5, 3, 2026-04-12, PHONE, 电话随访情绪变化, COMPLETED, 2026-04-22 21:02:55, 2026-04-22 21:02:55, 陈刚, MEDIUM, 王护士
+<==        Row: 1, 1, 2, 2026-04-17, PHONE, 电话确认近期服药和睡眠情况, COMPLETED, 2026-04-22 21:02:55, 2026-04-22 21:02:55, 张明, HIGH, 李医生
+<==        Row: 3, 3, 2, 2026-04-20, ONLINE, 线上了解社区活动参与情况, PENDING, 2026-04-22 21:02:55, 2026-04-22 21:02:55, 王强, LOW, 李医生
+<==        Row: 9, 6, 6, 2026-04-23, HOME_VISIT, 无, PENDING, 2026-04-22 21:34:55, 2026-04-22 21:34:55, 小王涛, HIGH, 王涛
+<==        Row: 4, 4, 3, 2026-04-23, HOME_VISIT, 入户了解睡眠和异常行为情况, PENDING, 2026-04-22 21:02:55, 2026-04-22 21:02:55, 赵敏, HIGH, 王护士
+<==        Row: 2, 2, 2, 2026-04-24, OUTPATIENT, 门诊复查前随访提醒, PENDING, 2026-04-22 21:02:55, 2026-04-22 21:02:55, 李华, MEDIUM, 李医生
+<==      Total: 9
+Closing non transactional SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@28256bc0]
+Creating a new SqlSession
+SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@3fe74cf8] was not registered for synchronization because synchronization is not active
+JDBC Connection [HikariProxyConnection@708934257 wrapping com.mysql.cj.jdbc.ConnectionImpl@1509001b] will not be managed by Spring
+==>  Preparing: SELECT re.*, p.name AS patient_name, u.real_name AS medical_name FROM rehabilitation_evaluation re JOIN patient p ON re.patient_id = p.id AND p.deleted = 0 JOIN sys_user u ON re.medical_id = u.id ORDER BY re.evaluation_date DESC, re.id DESC
+==> Parameters: 
+<==    Columns: id, patient_id, medical_id, evaluation_date, self_care_score, social_function_score, medication_compliance_score, emotional_stability_score, total_score, evaluation_level, suggestion, created_at, updated_at, patient_name, medical_name
+<==        Row: 3, 4, 3, 2026-04-19, 15, 14, 18, 12, 59, 一般, 重点关注睡眠和情绪波动, 2026-04-22 21:02:55, 2026-04-22 21:02:55, 赵敏, 王护士
+<==        Row: 1, 1, 2, 2026-04-18, 18, 16, 14, 15, 63, 一般, 加强家属监督和服药提醒, 2026-04-22 21:02:55, 2026-04-22 21:02:55, 张明, 李医生
+<==        Row: 2, 3, 2, 2026-04-15, 23, 22, 24, 23, 92, 优秀, 保持社区活动与规律作息, 2026-04-22 21:02:55, 2026-04-22 21:02:55, 王强, 李医生
+<==      Total: 3
+Closing non transactional SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@3fe74cf8]
+Creating a new SqlSession
+SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@4be489af] was not registered for synchronization because synchronization is not active
+JDBC Connection [HikariProxyConnection@1033629171 wrapping com.mysql.cj.jdbc.ConnectionImpl@1509001b] will not be managed by Spring
+==>  Preparing: SELECT fr.*, p.name AS patient_name, u.real_name AS medical_name, fp.plan_date AS plan_date, fp.followup_type AS followup_type FROM followup_record fr JOIN patient p ON fr.patient_id = p.id AND p.deleted = 0 JOIN sys_user u ON fr.medical_id = u.id JOIN followup_plan fp ON fr.plan_id = fp.id ORDER BY fr.followup_date DESC, fr.id DESC
+==> Parameters: 
+<==    Columns: id, plan_id, patient_id, medical_id, followup_date, mood_status, medication_status, sleep_status, abnormal_behavior, rehabilitation_status, followup_result, next_advice, created_at, updated_at, patient_name, medical_name, plan_date, followup_type
+<==        Row: 1, 1, 1, 2, 2026-04-17, 情绪略有波动，可沟通, 偶有漏服，家属已提醒, 夜间睡眠较浅, 未发现明显异常行为, 生活自理基本正常, 继续随访，提醒规律服药, 一周后复查服药情况, 2026-04-22 21:02:55, 2026-04-22 21:02:55, 张明, 李医生, 2026-04-17, PHONE
+<==        Row: 2, 5, 5, 3, 2026-04-12, 情绪稳定, 按医嘱服药, 睡眠正常, 无异常行为, 能参与家庭活动, 恢复情况较好, 保持当前康复计划, 2026-04-22 21:02:55, 2026-04-22 21:02:55, 陈刚, 王护士, 2026-04-12, PHONE
+<==        Row: 3, 6, 2, 2, 2026-04-10, 情绪平稳, 服药规律, 睡眠良好, 无异常, 自理能力良好, 状态稳定, 按期门诊复查, 2026-04-22 21:02:55, 2026-04-22 21:02:55, 李华, 李医生, 2026-04-10, PHONE
+<==        Row: 4, 7, 4, 3, 2026-04-02, 焦虑增加, 服药基本规律, 入睡困难, 夜间走动增多, 需家属陪同外出, 建议增加家庭观察, 必要时联系医生, 2026-04-22 21:02:55, 2026-04-22 21:02:55, 赵敏, 王护士, 2026-04-02, HOME_VISIT
+<==        Row: 5, 8, 3, 2, 2026-03-23, 情绪积极, 服药规律, 睡眠正常, 无异常, 社区活动参与良好, 康复趋势良好, 继续参加社区活动, 2026-04-22 21:02:55, 2026-04-22 21:02:55, 王强, 李医生, 2026-03-23, ONLINE
+<==      Total: 5
+Closing non transactional SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@4be489af]
+Creating a new SqlSession
+SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@6c40e43e] was not registered for synchronization because synchronization is not active
+JDBC Connection [HikariProxyConnection@1079147478 wrapping com.mysql.cj.jdbc.ConnectionImpl@1509001b] will not be managed by Spring
+==>  Preparing: SELECT ff.*, p.name AS patient_name, u.real_name AS family_name FROM family_feedback ff JOIN patient p ON ff.patient_id = p.id AND p.deleted = 0 JOIN sys_user u ON ff.family_user_id = u.id ORDER BY ff.feedback_date DESC, ff.id DESC
+==> Parameters: 
+<==    Columns: id, patient_id, family_user_id, feedback_date, mood_description, medication_feedback, sleep_feedback, abnormal_description, other_feedback, created_at, patient_name, family_name
+<==        Row: 4, 6, 7, 2026-04-22, 头疼, 一天一次, 良好, 不正常, 无, 2026-04-22 21:36:24, 小王涛, 小王涛
+<==        Row: 3, 1, 4, 2026-04-22, 今天情绪较平稳, 已按时服药, 昨晚睡眠改善, 未发现异常, 暂无其他情况, 2026-04-22 21:02:55, 张明, 张家属
+<==        Row: 2, 4, 5, 2026-04-21, 近日焦虑明显, 基本按时服药, 夜间醒来次数增加, 偶有来回走动, 家属会继续观察, 2026-04-22 21:02:55, 赵敏, 刘家属
+<==        Row: 1, 1, 4, 2026-04-20, 偶尔烦躁，沟通后可缓解, 有一次忘记服药，已补充提醒, 睡眠一般, 无明显异常行为, 希望增加电话随访, 2026-04-22 21:02:55, 张明, 张家属
+<==      Total: 4
+Closing non transactional SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@6c40e43e]
+Creating a new SqlSession
+SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@6aa8d3ae] was not registered for synchronization because synchronization is not active
+JDBC Connection [HikariProxyConnection@621920484 wrapping com.mysql.cj.jdbc.ConnectionImpl@1509001b] will not be managed by Spring
+==>  Preparing: SELECT COUNT(*) FROM patient WHERE deleted = 0
+==> Parameters: 
+<==    Columns: COUNT(*)
+<==        Row: 6
+<==      Total: 1
+Closing non transactional SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@6aa8d3ae]
+Creating a new SqlSession
+SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@1b8c10a8] was not registered for synchronization because synchronization is not active
+JDBC Connection [HikariProxyConnection@924157396 wrapping com.mysql.cj.jdbc.ConnectionImpl@1509001b] will not be managed by Spring
+==>  Preparing: SELECT COUNT(*) FROM patient WHERE deleted = 0 AND risk_level = 'HIGH'
+==> Parameters: 
+<==    Columns: COUNT(*)
+<==        Row: 3
+<==      Total: 1
+Closing non transactional SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@1b8c10a8]
+Creating a new SqlSession
+SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@3944b33c] was not registered for synchronization because synchronization is not active
+JDBC Connection [HikariProxyConnection@1110896108 wrapping com.mysql.cj.jdbc.ConnectionImpl@1509001b] will not be managed by Spring
+==>  Preparing: SELECT COUNT(*) FROM followup_plan fp JOIN patient p ON fp.patient_id = p.id AND p.deleted = 0 WHERE fp.status = 'PENDING'
+==> Parameters: 
+<==    Columns: COUNT(*)
+<==        Row: 4
+<==      Total: 1
+Closing non transactional SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@3944b33c]
+Creating a new SqlSession
+SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@6c804be] was not registered for synchronization because synchronization is not active
+JDBC Connection [HikariProxyConnection@436836872 wrapping com.mysql.cj.jdbc.ConnectionImpl@1509001b] will not be managed by Spring
+==>  Preparing: SELECT COUNT(*) FROM followup_plan fp JOIN patient p ON fp.patient_id = p.id AND p.deleted = 0 WHERE fp.status = 'COMPLETED'
+==> Parameters: 
+<==    Columns: COUNT(*)
+<==        Row: 5
+<==      Total: 1
+Closing non transactional SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@6c804be]
+Creating a new SqlSession
+SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@187bfa4] was not registered for synchronization because synchronization is not active
+JDBC Connection [HikariProxyConnection@1202501342 wrapping com.mysql.cj.jdbc.ConnectionImpl@1509001b] will not be managed by Spring
+==>  Preparing: SELECT COUNT(*) FROM followup_plan fp JOIN patient p ON fp.patient_id = p.id AND p.deleted = 0 WHERE fp.status = 'PENDING' AND fp.plan_date < ?
+==> Parameters: 2026-04-23(LocalDate)
+<==    Columns: COUNT(*)
+<==        Row: 1
+<==      Total: 1
+Closing non transactional SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@187bfa4]
+Creating a new SqlSession
+SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@54aafef8] was not registered for synchronization because synchronization is not active
+JDBC Connection [HikariProxyConnection@1751908694 wrapping com.mysql.cj.jdbc.ConnectionImpl@1509001b] will not be managed by Spring
+==>  Preparing: SELECT COUNT(*) FROM followup_record fr JOIN patient p ON fr.patient_id = p.id AND p.deleted = 0 WHERE fr.followup_date >= ?
+==> Parameters: 2026-04-17(LocalDate)
+<==    Columns: COUNT(*)
+<==        Row: 1
+<==      Total: 1
+Closing non transactional SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@54aafef8]
+Creating a new SqlSession
+SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@46946005] was not registered for synchronization because synchronization is not active
+JDBC Connection [HikariProxyConnection@1162484497 wrapping com.mysql.cj.jdbc.ConnectionImpl@1509001b] will not be managed by Spring
+==>  Preparing: SELECT risk_level AS name, COUNT(*) AS value FROM patient WHERE deleted = 0 GROUP BY risk_level
+==> Parameters: 
+<==    Columns: name, value
+<==        Row: HIGH, 3
+<==        Row: LOW, 1
+<==        Row: MEDIUM, 2
+<==      Total: 3
+Closing non transactional SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@46946005]
+Creating a new SqlSession
+SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@251e5770] was not registered for synchronization because synchronization is not active
+JDBC Connection [HikariProxyConnection@1089445790 wrapping com.mysql.cj.jdbc.ConnectionImpl@1509001b] will not be managed by Spring
+==>  Preparing: SELECT CASE WHEN fp.status = 'PENDING' AND fp.plan_date < ? THEN 'OVERDUE' ELSE fp.status END AS name, COUNT(*) AS value FROM followup_plan fp JOIN patient p ON fp.patient_id = p.id AND p.deleted = 0 WHERE 1 = 1 GROUP BY CASE WHEN fp.status = 'PENDING' AND fp.plan_date < ? THEN 'OVERDUE' ELSE fp.status END
+==> Parameters: 2026-04-23(LocalDate), 2026-04-23(LocalDate)
+<==    Columns: name, value
+<==        Row: COMPLETED, 5
+<==        Row: PENDING, 3
+<==        Row: OVERDUE, 1
+<==      Total: 3
+Closing non transactional SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@251e5770]
+Creating a new SqlSession
+SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@3e05a6cf] was not registered for synchronization because synchronization is not active
+JDBC Connection [HikariProxyConnection@1777845160 wrapping com.mysql.cj.jdbc.ConnectionImpl@1509001b] will not be managed by Spring
+==>  Preparing: SELECT DATE_FORMAT(fr.followup_date, '%Y-%m-%d') AS name, COUNT(*) AS value FROM followup_record fr JOIN patient p ON fr.patient_id = p.id AND p.deleted = 0 WHERE fr.followup_date >= ? GROUP BY DATE_FORMAT(fr.followup_date, '%Y-%m-%d') ORDER BY name ASC
+==> Parameters: 2026-04-17(LocalDate)
+<==    Columns: name, value
+<==        Row: 2026-04-17, 1
+<==      Total: 1
+Closing non transactional SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@3e05a6cf]
+Creating a new SqlSession
+SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@43ee0615] was not registered for synchronization because synchronization is not active
+JDBC Connection [HikariProxyConnection@1349182819 wrapping com.mysql.cj.jdbc.ConnectionImpl@1509001b] will not be managed by Spring
+==>  Preparing: SELECT * FROM sys_user ORDER BY id ASC
+==> Parameters: 
+<==    Columns: id, username, password_hash, real_name, role, phone, email, status, created_at, updated_at
+<==        Row: 1, admin, 240be518fabd2724ddb6f04eeb1da5967448d7e831c08c8fa822809f74c720a9, 系统管理员, ADMIN, 13800000000, admin@example.com, 1, 2026-04-22 21:02:55, 2026-04-22 21:03:20
+<==        Row: 2, doctor01, 240be518fabd2724ddb6f04eeb1da5967448d7e831c08c8fa822809f74c720a9, 李医生, MEDICAL, 13800000001, doctor01@example.com, 1, 2026-04-22 21:02:55, 2026-04-22 21:02:55
+<==        Row: 3, doctor02, 240be518fabd2724ddb6f04eeb1da5967448d7e831c08c8fa822809f74c720a9, 王护士, MEDICAL, 13800000002, doctor02@example.com, 1, 2026-04-22 21:02:55, 2026-04-22 21:02:55
+<==        Row: 4, family01, 240be518fabd2724ddb6f04eeb1da5967448d7e831c08c8fa822809f74c720a9, 张家属, FAMILY, 13800000003, family01@example.com, 1, 2026-04-22 21:02:55, 2026-04-22 21:02:55
+<==        Row: 5, family02, 240be518fabd2724ddb6f04eeb1da5967448d7e831c08c8fa822809f74c720a9, 刘家属, FAMILY, 13800000004, family02@example.com, 1, 2026-04-22 21:02:55, 2026-04-22 21:02:55
+<==        Row: 6, 123, $2a$10$3dJt9.8a4Hb4uQ3utEXvwe9UvG.XP1c5i2iVeJVHgZ4xdAwR2U21S, 王涛, MEDICAL, 123, 132@13, 1, 2026-04-22 21:04:51, 2026-04-22 21:04:51
+<==        Row: 7, 213, $2a$10$k.U6KBJrLgFM.j55IGMqquM.cMpeXk/cV3kYunr0l9Y/PQX7us.7O, 小王涛, FAMILY, 2121212121, 213@213, 1, 2026-04-22 21:32:16, 2026-04-22 21:32:16
+<==      Total: 7
+Closing non transactional SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@43ee0615]
+Creating a new SqlSession
+SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@3d4a1bf4] was not registered for synchronization because synchronization is not active
+JDBC Connection [HikariProxyConnection@1263428224 wrapping com.mysql.cj.jdbc.ConnectionImpl@1509001b] will not be managed by Spring
+==>  Preparing: SELECT COUNT(*) FROM patient WHERE deleted = 0
+==> Parameters: 
+<==    Columns: COUNT(*)
+<==        Row: 6
+<==      Total: 1
+Closing non transactional SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@3d4a1bf4]
+Creating a new SqlSession
+SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@43981faa] was not registered for synchronization because synchronization is not active
+JDBC Connection [HikariProxyConnection@786442646 wrapping com.mysql.cj.jdbc.ConnectionImpl@1509001b] will not be managed by Spring
+==>  Preparing: SELECT COUNT(*) FROM patient WHERE deleted = 0 AND risk_level = 'HIGH'
+==> Parameters: 
+<==    Columns: COUNT(*)
+<==        Row: 3
+<==      Total: 1
+Closing non transactional SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@43981faa]
+Creating a new SqlSession
+SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@4cef1b9f] was not registered for synchronization because synchronization is not active
+JDBC Connection [HikariProxyConnection@1714154468 wrapping com.mysql.cj.jdbc.ConnectionImpl@1509001b] will not be managed by Spring
+==>  Preparing: SELECT COUNT(*) FROM followup_plan fp JOIN patient p ON fp.patient_id = p.id AND p.deleted = 0 WHERE fp.status = 'PENDING'
+==> Parameters: 
+<==    Columns: COUNT(*)
+<==        Row: 4
+<==      Total: 1
+Closing non transactional SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@4cef1b9f]
+Creating a new SqlSession
+SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@54e4f3ff] was not registered for synchronization because synchronization is not active
+JDBC Connection [HikariProxyConnection@1685987254 wrapping com.mysql.cj.jdbc.ConnectionImpl@1509001b] will not be managed by Spring
+==>  Preparing: SELECT COUNT(*) FROM followup_plan fp JOIN patient p ON fp.patient_id = p.id AND p.deleted = 0 WHERE fp.status = 'COMPLETED'
+==> Parameters: 
+<==    Columns: COUNT(*)
+<==        Row: 5
+<==      Total: 1
+Closing non transactional SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@54e4f3ff]
+Creating a new SqlSession
+SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@6e966e32] was not registered for synchronization because synchronization is not active
+JDBC Connection [HikariProxyConnection@496898836 wrapping com.mysql.cj.jdbc.ConnectionImpl@1509001b] will not be managed by Spring
+==>  Preparing: SELECT COUNT(*) FROM followup_plan fp JOIN patient p ON fp.patient_id = p.id AND p.deleted = 0 WHERE fp.status = 'PENDING' AND fp.plan_date < ?
+==> Parameters: 2026-04-23(LocalDate)
+<==    Columns: COUNT(*)
+<==        Row: 1
+<==      Total: 1
+Closing non transactional SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@6e966e32]
+Creating a new SqlSession
+SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@499ae285] was not registered for synchronization because synchronization is not active
+JDBC Connection [HikariProxyConnection@346092154 wrapping com.mysql.cj.jdbc.ConnectionImpl@1509001b] will not be managed by Spring
+==>  Preparing: SELECT COUNT(*) FROM followup_record fr JOIN patient p ON fr.patient_id = p.id AND p.deleted = 0 WHERE fr.followup_date >= ?
+==> Parameters: 2026-04-17(LocalDate)
+<==    Columns: COUNT(*)
+<==        Row: 1
+<==      Total: 1
+Closing non transactional SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@499ae285]
+Creating a new SqlSession
+SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@39e77a12] was not registered for synchronization because synchronization is not active
+JDBC Connection [HikariProxyConnection@670513505 wrapping com.mysql.cj.jdbc.ConnectionImpl@1509001b] will not be managed by Spring
+==>  Preparing: SELECT risk_level AS name, COUNT(*) AS value FROM patient WHERE deleted = 0 GROUP BY risk_level
+==> Parameters: 
+<==    Columns: name, value
+<==        Row: HIGH, 3
+<==        Row: LOW, 1
+<==        Row: MEDIUM, 2
+<==      Total: 3
+Closing non transactional SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@39e77a12]
+Creating a new SqlSession
+SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@b8216f7] was not registered for synchronization because synchronization is not active
+JDBC Connection [HikariProxyConnection@113156676 wrapping com.mysql.cj.jdbc.ConnectionImpl@1509001b] will not be managed by Spring
+==>  Preparing: SELECT CASE WHEN fp.status = 'PENDING' AND fp.plan_date < ? THEN 'OVERDUE' ELSE fp.status END AS name, COUNT(*) AS value FROM followup_plan fp JOIN patient p ON fp.patient_id = p.id AND p.deleted = 0 WHERE 1 = 1 GROUP BY CASE WHEN fp.status = 'PENDING' AND fp.plan_date < ? THEN 'OVERDUE' ELSE fp.status END
+==> Parameters: 2026-04-23(LocalDate), 2026-04-23(LocalDate)
+<==    Columns: name, value
+<==        Row: COMPLETED, 5
+<==        Row: PENDING, 3
+<==        Row: OVERDUE, 1
+<==      Total: 3
+Closing non transactional SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@b8216f7]
+Creating a new SqlSession
+SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@2adff7e2] was not registered for synchronization because synchronization is not active
+JDBC Connection [HikariProxyConnection@837904864 wrapping com.mysql.cj.jdbc.ConnectionImpl@1509001b] will not be managed by Spring
+==>  Preparing: SELECT DATE_FORMAT(fr.followup_date, '%Y-%m-%d') AS name, COUNT(*) AS value FROM followup_record fr JOIN patient p ON fr.patient_id = p.id AND p.deleted = 0 WHERE fr.followup_date >= ? GROUP BY DATE_FORMAT(fr.followup_date, '%Y-%m-%d') ORDER BY name ASC
+==> Parameters: 2026-04-17(LocalDate)
+<==    Columns: name, value
+<==        Row: 2026-04-17, 1
+<==      Total: 1
+Closing non transactional SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@2adff7e2]
+Creating a new SqlSession
+SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@6d6f1ee0] was not registered for synchronization because synchronization is not active
+JDBC Connection [HikariProxyConnection@953848904 wrapping com.mysql.cj.jdbc.ConnectionImpl@1509001b] will not be managed by Spring
+==>  Preparing: SELECT fp.*, p.name AS patient_name, p.risk_level AS risk_level, u.real_name AS medical_name FROM followup_plan fp JOIN patient p ON fp.patient_id = p.id AND p.deleted = 0 JOIN sys_user u ON fp.medical_id = u.id WHERE fp.status = 'PENDING' ORDER BY fp.plan_date ASC LIMIT ?
+==> Parameters: 6(Integer)
+<==    Columns: id, patient_id, medical_id, plan_date, followup_type, plan_content, status, created_at, updated_at, patient_name, risk_level, medical_name
+<==        Row: 3, 3, 2, 2026-04-20, ONLINE, 线上了解社区活动参与情况, PENDING, 2026-04-22 21:02:55, 2026-04-22 21:02:55, 王强, LOW, 李医生
+<==        Row: 4, 4, 3, 2026-04-23, HOME_VISIT, 入户了解睡眠和异常行为情况, PENDING, 2026-04-22 21:02:55, 2026-04-22 21:02:55, 赵敏, HIGH, 王护士
+<==        Row: 9, 6, 6, 2026-04-23, HOME_VISIT, 无, PENDING, 2026-04-22 21:34:55, 2026-04-22 21:34:55, 小王涛, HIGH, 王涛
+<==        Row: 2, 2, 2, 2026-04-24, OUTPATIENT, 门诊复查前随访提醒, PENDING, 2026-04-22 21:02:55, 2026-04-22 21:02:55, 李华, MEDIUM, 李医生
+<==      Total: 4
+Closing non transactional SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@6d6f1ee0]
+Creating a new SqlSession
+SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@6af00591] was not registered for synchronization because synchronization is not active
+JDBC Connection [HikariProxyConnection@274816428 wrapping com.mysql.cj.jdbc.ConnectionImpl@1509001b] will not be managed by Spring
+==>  Preparing: SELECT COUNT(*) FROM patient WHERE deleted = 0
+==> Parameters: 
+<==    Columns: COUNT(*)
+<==        Row: 6
+<==      Total: 1
+Closing non transactional SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@6af00591]
+Creating a new SqlSession
+SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@3473948f] was not registered for synchronization because synchronization is not active
+JDBC Connection [HikariProxyConnection@1590022941 wrapping com.mysql.cj.jdbc.ConnectionImpl@1509001b] will not be managed by Spring
+==>  Preparing: SELECT COUNT(*) FROM patient WHERE deleted = 0 AND risk_level = 'HIGH'
+==> Parameters: 
+<==    Columns: COUNT(*)
+<==        Row: 3
+<==      Total: 1
+Closing non transactional SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@3473948f]
+Creating a new SqlSession
+SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@13e0b03b] was not registered for synchronization because synchronization is not active
+JDBC Connection [HikariProxyConnection@991922468 wrapping com.mysql.cj.jdbc.ConnectionImpl@1509001b] will not be managed by Spring
+==>  Preparing: SELECT COUNT(*) FROM followup_plan fp JOIN patient p ON fp.patient_id = p.id AND p.deleted = 0 WHERE fp.status = 'PENDING'
+==> Parameters: 
+<==    Columns: COUNT(*)
+<==        Row: 4
+<==      Total: 1
+Closing non transactional SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@13e0b03b]
+Creating a new SqlSession
+SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@1474b19a] was not registered for synchronization because synchronization is not active
+JDBC Connection [HikariProxyConnection@33794631 wrapping com.mysql.cj.jdbc.ConnectionImpl@1509001b] will not be managed by Spring
+==>  Preparing: SELECT COUNT(*) FROM followup_plan fp JOIN patient p ON fp.patient_id = p.id AND p.deleted = 0 WHERE fp.status = 'COMPLETED'
+==> Parameters: 
+<==    Columns: COUNT(*)
+<==        Row: 5
+<==      Total: 1
+Closing non transactional SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@1474b19a]
+Creating a new SqlSession
+SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@193f5cb9] was not registered for synchronization because synchronization is not active
+JDBC Connection [HikariProxyConnection@687261285 wrapping com.mysql.cj.jdbc.ConnectionImpl@1509001b] will not be managed by Spring
+==>  Preparing: SELECT COUNT(*) FROM followup_plan fp JOIN patient p ON fp.patient_id = p.id AND p.deleted = 0 WHERE fp.status = 'PENDING' AND fp.plan_date < ?
+==> Parameters: 2026-04-23(LocalDate)
+<==    Columns: COUNT(*)
+<==        Row: 1
+<==      Total: 1
+Closing non transactional SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@193f5cb9]
+Creating a new SqlSession
+SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@1d33c417] was not registered for synchronization because synchronization is not active
+JDBC Connection [HikariProxyConnection@1786350191 wrapping com.mysql.cj.jdbc.ConnectionImpl@1509001b] will not be managed by Spring
+==>  Preparing: SELECT COUNT(*) FROM followup_record fr JOIN patient p ON fr.patient_id = p.id AND p.deleted = 0 WHERE fr.followup_date >= ?
+==> Parameters: 2026-04-17(LocalDate)
+<==    Columns: COUNT(*)
+<==        Row: 1
+<==      Total: 1
+Closing non transactional SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@1d33c417]
+Creating a new SqlSession
+SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@4378c598] was not registered for synchronization because synchronization is not active
+JDBC Connection [HikariProxyConnection@1088987804 wrapping com.mysql.cj.jdbc.ConnectionImpl@1509001b] will not be managed by Spring
+==>  Preparing: SELECT risk_level AS name, COUNT(*) AS value FROM patient WHERE deleted = 0 GROUP BY risk_level
+==> Parameters: 
+<==    Columns: name, value
+<==        Row: HIGH, 3
+<==        Row: LOW, 1
+<==        Row: MEDIUM, 2
+<==      Total: 3
+Closing non transactional SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@4378c598]
+Creating a new SqlSession
+SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@383e07c6] was not registered for synchronization because synchronization is not active
+JDBC Connection [HikariProxyConnection@1039090012 wrapping com.mysql.cj.jdbc.ConnectionImpl@1509001b] will not be managed by Spring
+==>  Preparing: SELECT CASE WHEN fp.status = 'PENDING' AND fp.plan_date < ? THEN 'OVERDUE' ELSE fp.status END AS name, COUNT(*) AS value FROM followup_plan fp JOIN patient p ON fp.patient_id = p.id AND p.deleted = 0 WHERE 1 = 1 GROUP BY CASE WHEN fp.status = 'PENDING' AND fp.plan_date < ? THEN 'OVERDUE' ELSE fp.status END
+==> Parameters: 2026-04-23(LocalDate), 2026-04-23(LocalDate)
+<==    Columns: name, value
+<==        Row: COMPLETED, 5
+<==        Row: PENDING, 3
+<==        Row: OVERDUE, 1
+<==      Total: 3
+Closing non transactional SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@383e07c6]
+Creating a new SqlSession
+SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@7da719b3] was not registered for synchronization because synchronization is not active
+JDBC Connection [HikariProxyConnection@904868342 wrapping com.mysql.cj.jdbc.ConnectionImpl@1509001b] will not be managed by Spring
+==>  Preparing: SELECT DATE_FORMAT(fr.followup_date, '%Y-%m-%d') AS name, COUNT(*) AS value FROM followup_record fr JOIN patient p ON fr.patient_id = p.id AND p.deleted = 0 WHERE fr.followup_date >= ? GROUP BY DATE_FORMAT(fr.followup_date, '%Y-%m-%d') ORDER BY name ASC
+==> Parameters: 2026-04-17(LocalDate)
+<==    Columns: name, value
+<==        Row: 2026-04-17, 1
+<==      Total: 1
+Closing non transactional SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@7da719b3]
+Creating a new SqlSession
+SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@7d152ac0] was not registered for synchronization because synchronization is not active
+JDBC Connection [HikariProxyConnection@951770704 wrapping com.mysql.cj.jdbc.ConnectionImpl@1509001b] will not be managed by Spring
+==>  Preparing: SELECT fp.*, p.name AS patient_name, p.risk_level AS risk_level, u.real_name AS medical_name FROM followup_plan fp JOIN patient p ON fp.patient_id = p.id AND p.deleted = 0 JOIN sys_user u ON fp.medical_id = u.id WHERE fp.status = 'PENDING' ORDER BY fp.plan_date ASC LIMIT ?
+==> Parameters: 6(Integer)
+<==    Columns: id, patient_id, medical_id, plan_date, followup_type, plan_content, status, created_at, updated_at, patient_name, risk_level, medical_name
+<==        Row: 3, 3, 2, 2026-04-20, ONLINE, 线上了解社区活动参与情况, PENDING, 2026-04-22 21:02:55, 2026-04-22 21:02:55, 王强, LOW, 李医生
+<==        Row: 4, 4, 3, 2026-04-23, HOME_VISIT, 入户了解睡眠和异常行为情况, PENDING, 2026-04-22 21:02:55, 2026-04-22 21:02:55, 赵敏, HIGH, 王护士
+<==        Row: 9, 6, 6, 2026-04-23, HOME_VISIT, 无, PENDING, 2026-04-22 21:34:55, 2026-04-22 21:34:55, 小王涛, HIGH, 王涛
+<==        Row: 2, 2, 2, 2026-04-24, OUTPATIENT, 门诊复查前随访提醒, PENDING, 2026-04-22 21:02:55, 2026-04-22 21:02:55, 李华, MEDIUM, 李医生
+<==      Total: 4
+Closing non transactional SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@7d152ac0]
+Creating a new SqlSession
+SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@1278358c] was not registered for synchronization because synchronization is not active
+JDBC Connection [HikariProxyConnection@2147242289 wrapping com.mysql.cj.jdbc.ConnectionImpl@1509001b] will not be managed by Spring
+==>  Preparing: SELECT COUNT(*) FROM patient WHERE deleted = 0
+==> Parameters: 
+<==    Columns: COUNT(*)
+<==        Row: 6
+<==      Total: 1
+Closing non transactional SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@1278358c]
+Creating a new SqlSession
+SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@53eaf1fe] was not registered for synchronization because synchronization is not active
+JDBC Connection [HikariProxyConnection@15563354 wrapping com.mysql.cj.jdbc.ConnectionImpl@1509001b] will not be managed by Spring
+==>  Preparing: SELECT COUNT(*) FROM patient WHERE deleted = 0 AND risk_level = 'HIGH'
+==> Parameters: 
+<==    Columns: COUNT(*)
+<==        Row: 3
+<==      Total: 1
+Closing non transactional SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@53eaf1fe]
+Creating a new SqlSession
+SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@62d8b778] was not registered for synchronization because synchronization is not active
+JDBC Connection [HikariProxyConnection@1723457500 wrapping com.mysql.cj.jdbc.ConnectionImpl@1509001b] will not be managed by Spring
+==>  Preparing: SELECT COUNT(*) FROM followup_plan fp JOIN patient p ON fp.patient_id = p.id AND p.deleted = 0 WHERE fp.status = 'PENDING'
+==> Parameters: 
+<==    Columns: COUNT(*)
+<==        Row: 4
+<==      Total: 1
+Closing non transactional SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@62d8b778]
+Creating a new SqlSession
+SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@3e6ed947] was not registered for synchronization because synchronization is not active
+JDBC Connection [HikariProxyConnection@430627461 wrapping com.mysql.cj.jdbc.ConnectionImpl@1509001b] will not be managed by Spring
+==>  Preparing: SELECT COUNT(*) FROM followup_plan fp JOIN patient p ON fp.patient_id = p.id AND p.deleted = 0 WHERE fp.status = 'COMPLETED'
+==> Parameters: 
+<==    Columns: COUNT(*)
+<==        Row: 5
+<==      Total: 1
+Closing non transactional SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@3e6ed947]
+Creating a new SqlSession
+SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@56f8731e] was not registered for synchronization because synchronization is not active
+JDBC Connection [HikariProxyConnection@513031271 wrapping com.mysql.cj.jdbc.ConnectionImpl@1509001b] will not be managed by Spring
+==>  Preparing: SELECT COUNT(*) FROM followup_plan fp JOIN patient p ON fp.patient_id = p.id AND p.deleted = 0 WHERE fp.status = 'PENDING' AND fp.plan_date < ?
+==> Parameters: 2026-04-23(LocalDate)
+<==    Columns: COUNT(*)
+<==        Row: 1
+<==      Total: 1
+Closing non transactional SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@56f8731e]
+Creating a new SqlSession
+SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@4d76cf9c] was not registered for synchronization because synchronization is not active
+JDBC Connection [HikariProxyConnection@1484989871 wrapping com.mysql.cj.jdbc.ConnectionImpl@1509001b] will not be managed by Spring
+==>  Preparing: SELECT COUNT(*) FROM followup_record fr JOIN patient p ON fr.patient_id = p.id AND p.deleted = 0 WHERE fr.followup_date >= ?
+==> Parameters: 2026-04-17(LocalDate)
+<==    Columns: COUNT(*)
+<==        Row: 1
+<==      Total: 1
+Closing non transactional SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@4d76cf9c]
+Creating a new SqlSession
+SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@1b8c5954] was not registered for synchronization because synchronization is not active
+JDBC Connection [HikariProxyConnection@1618837398 wrapping com.mysql.cj.jdbc.ConnectionImpl@1509001b] will not be managed by Spring
+==>  Preparing: SELECT risk_level AS name, COUNT(*) AS value FROM patient WHERE deleted = 0 GROUP BY risk_level
+==> Parameters: 
+<==    Columns: name, value
+<==        Row: HIGH, 3
+<==        Row: LOW, 1
+<==        Row: MEDIUM, 2
+<==      Total: 3
+Closing non transactional SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@1b8c5954]
+Creating a new SqlSession
+SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@1c0a9c38] was not registered for synchronization because synchronization is not active
+JDBC Connection [HikariProxyConnection@1697984532 wrapping com.mysql.cj.jdbc.ConnectionImpl@1509001b] will not be managed by Spring
+==>  Preparing: SELECT CASE WHEN fp.status = 'PENDING' AND fp.plan_date < ? THEN 'OVERDUE' ELSE fp.status END AS name, COUNT(*) AS value FROM followup_plan fp JOIN patient p ON fp.patient_id = p.id AND p.deleted = 0 WHERE 1 = 1 GROUP BY CASE WHEN fp.status = 'PENDING' AND fp.plan_date < ? THEN 'OVERDUE' ELSE fp.status END
+==> Parameters: 2026-04-23(LocalDate), 2026-04-23(LocalDate)
+<==    Columns: name, value
+<==        Row: COMPLETED, 5
+<==        Row: PENDING, 3
+<==        Row: OVERDUE, 1
+<==      Total: 3
+Closing non transactional SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@1c0a9c38]
+Creating a new SqlSession
+SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@5b9b269f] was not registered for synchronization because synchronization is not active
+JDBC Connection [HikariProxyConnection@330865288 wrapping com.mysql.cj.jdbc.ConnectionImpl@1509001b] will not be managed by Spring
+==>  Preparing: SELECT DATE_FORMAT(fr.followup_date, '%Y-%m-%d') AS name, COUNT(*) AS value FROM followup_record fr JOIN patient p ON fr.patient_id = p.id AND p.deleted = 0 WHERE fr.followup_date >= ? GROUP BY DATE_FORMAT(fr.followup_date, '%Y-%m-%d') ORDER BY name ASC
+==> Parameters: 2026-04-17(LocalDate)
+<==    Columns: name, value
+<==        Row: 2026-04-17, 1
+<==      Total: 1
+Closing non transactional SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@5b9b269f]
+Creating a new SqlSession
+SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@404ec849] was not registered for synchronization because synchronization is not active
+JDBC Connection [HikariProxyConnection@546354751 wrapping com.mysql.cj.jdbc.ConnectionImpl@1509001b] will not be managed by Spring
+==>  Preparing: SELECT COUNT(*) FROM patient WHERE deleted = 0
+==> Parameters: 
+<==    Columns: COUNT(*)
+<==        Row: 6
+<==      Total: 1
+Closing non transactional SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@404ec849]
+Creating a new SqlSession
+SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@4e0ec646] was not registered for synchronization because synchronization is not active
+JDBC Connection [HikariProxyConnection@2016691022 wrapping com.mysql.cj.jdbc.ConnectionImpl@1509001b] will not be managed by Spring
+==>  Preparing: SELECT COUNT(*) FROM patient WHERE deleted = 0 AND risk_level = 'HIGH'
+==> Parameters: 
+<==    Columns: COUNT(*)
+<==        Row: 3
+<==      Total: 1
+Closing non transactional SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@4e0ec646]
+Creating a new SqlSession
+SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@13b84728] was not registered for synchronization because synchronization is not active
+JDBC Connection [HikariProxyConnection@733781999 wrapping com.mysql.cj.jdbc.ConnectionImpl@1509001b] will not be managed by Spring
+==>  Preparing: SELECT COUNT(*) FROM followup_plan fp JOIN patient p ON fp.patient_id = p.id AND p.deleted = 0 WHERE fp.status = 'PENDING'
+==> Parameters: 
+<==    Columns: COUNT(*)
+<==        Row: 4
+<==      Total: 1
+Closing non transactional SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@13b84728]
+Creating a new SqlSession
+SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@2dbd5b1e] was not registered for synchronization because synchronization is not active
+JDBC Connection [HikariProxyConnection@2087569542 wrapping com.mysql.cj.jdbc.ConnectionImpl@1509001b] will not be managed by Spring
+==>  Preparing: SELECT COUNT(*) FROM followup_plan fp JOIN patient p ON fp.patient_id = p.id AND p.deleted = 0 WHERE fp.status = 'COMPLETED'
+==> Parameters: 
+<==    Columns: COUNT(*)
+<==        Row: 5
+<==      Total: 1
+Closing non transactional SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@2dbd5b1e]
+Creating a new SqlSession
+SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@6a32d35] was not registered for synchronization because synchronization is not active
+JDBC Connection [HikariProxyConnection@1099035476 wrapping com.mysql.cj.jdbc.ConnectionImpl@1509001b] will not be managed by Spring
+==>  Preparing: SELECT COUNT(*) FROM followup_plan fp JOIN patient p ON fp.patient_id = p.id AND p.deleted = 0 WHERE fp.status = 'PENDING' AND fp.plan_date < ?
+==> Parameters: 2026-04-23(LocalDate)
+<==    Columns: COUNT(*)
+<==        Row: 1
+<==      Total: 1
+Closing non transactional SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@6a32d35]
+Creating a new SqlSession
+SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@6b7ba215] was not registered for synchronization because synchronization is not active
+JDBC Connection [HikariProxyConnection@1949233354 wrapping com.mysql.cj.jdbc.ConnectionImpl@1509001b] will not be managed by Spring
+==>  Preparing: SELECT COUNT(*) FROM followup_record fr JOIN patient p ON fr.patient_id = p.id AND p.deleted = 0 WHERE fr.followup_date >= ?
+==> Parameters: 2026-04-17(LocalDate)
+<==    Columns: COUNT(*)
+<==        Row: 1
+<==      Total: 1
+Closing non transactional SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@6b7ba215]
+Creating a new SqlSession
+SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@3893a1e7] was not registered for synchronization because synchronization is not active
+JDBC Connection [HikariProxyConnection@248432618 wrapping com.mysql.cj.jdbc.ConnectionImpl@1509001b] will not be managed by Spring
+==>  Preparing: SELECT risk_level AS name, COUNT(*) AS value FROM patient WHERE deleted = 0 GROUP BY risk_level
+==> Parameters: 
+<==    Columns: name, value
+<==        Row: HIGH, 3
+<==        Row: LOW, 1
+<==        Row: MEDIUM, 2
+<==      Total: 3
+Closing non transactional SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@3893a1e7]
+Creating a new SqlSession
+SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@6a4b704b] was not registered for synchronization because synchronization is not active
+JDBC Connection [HikariProxyConnection@1332902012 wrapping com.mysql.cj.jdbc.ConnectionImpl@1509001b] will not be managed by Spring
+==>  Preparing: SELECT CASE WHEN fp.status = 'PENDING' AND fp.plan_date < ? THEN 'OVERDUE' ELSE fp.status END AS name, COUNT(*) AS value FROM followup_plan fp JOIN patient p ON fp.patient_id = p.id AND p.deleted = 0 WHERE 1 = 1 GROUP BY CASE WHEN fp.status = 'PENDING' AND fp.plan_date < ? THEN 'OVERDUE' ELSE fp.status END
+==> Parameters: 2026-04-23(LocalDate), 2026-04-23(LocalDate)
+<==    Columns: name, value
+<==        Row: COMPLETED, 5
+<==        Row: PENDING, 3
+<==        Row: OVERDUE, 1
+<==      Total: 3
+Closing non transactional SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@6a4b704b]
+Creating a new SqlSession
+SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@14cf004f] was not registered for synchronization because synchronization is not active
+JDBC Connection [HikariProxyConnection@624423861 wrapping com.mysql.cj.jdbc.ConnectionImpl@1509001b] will not be managed by Spring
+==>  Preparing: SELECT DATE_FORMAT(fr.followup_date, '%Y-%m-%d') AS name, COUNT(*) AS value FROM followup_record fr JOIN patient p ON fr.patient_id = p.id AND p.deleted = 0 WHERE fr.followup_date >= ? GROUP BY DATE_FORMAT(fr.followup_date, '%Y-%m-%d') ORDER BY name ASC
+==> Parameters: 2026-04-17(LocalDate)
+<==    Columns: name, value
+<==        Row: 2026-04-17, 1
+<==      Total: 1
+Closing non transactional SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@14cf004f]
+Creating a new SqlSession
+SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@16716a5c] was not registered for synchronization because synchronization is not active
+JDBC Connection [HikariProxyConnection@2052115877 wrapping com.mysql.cj.jdbc.ConnectionImpl@1509001b] will not be managed by Spring
+==>  Preparing: SELECT fp.*, p.name AS patient_name, p.risk_level AS risk_level, u.real_name AS medical_name FROM followup_plan fp JOIN patient p ON fp.patient_id = p.id AND p.deleted = 0 JOIN sys_user u ON fp.medical_id = u.id WHERE fp.status = 'PENDING' ORDER BY fp.plan_date ASC LIMIT ?
+==> Parameters: 6(Integer)
+<==    Columns: id, patient_id, medical_id, plan_date, followup_type, plan_content, status, created_at, updated_at, patient_name, risk_level, medical_name
+<==        Row: 3, 3, 2, 2026-04-20, ONLINE, 线上了解社区活动参与情况, PENDING, 2026-04-22 21:02:55, 2026-04-22 21:02:55, 王强, LOW, 李医生
+<==        Row: 4, 4, 3, 2026-04-23, HOME_VISIT, 入户了解睡眠和异常行为情况, PENDING, 2026-04-22 21:02:55, 2026-04-22 21:02:55, 赵敏, HIGH, 王护士
+<==        Row: 9, 6, 6, 2026-04-23, HOME_VISIT, 无, PENDING, 2026-04-22 21:34:55, 2026-04-22 21:34:55, 小王涛, HIGH, 王涛
+<==        Row: 2, 2, 2, 2026-04-24, OUTPATIENT, 门诊复查前随访提醒, PENDING, 2026-04-22 21:02:55, 2026-04-22 21:02:55, 李华, MEDIUM, 李医生
+<==      Total: 4
+Closing non transactional SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@16716a5c]
+Creating a new SqlSession
+SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@7245863d] was not registered for synchronization because synchronization is not active
+JDBC Connection [HikariProxyConnection@473334753 wrapping com.mysql.cj.jdbc.ConnectionImpl@1509001b] will not be managed by Spring
+==>  Preparing: SELECT * FROM sys_user ORDER BY id ASC
+==> Parameters: 
+<==    Columns: id, username, password_hash, real_name, role, phone, email, status, created_at, updated_at
+<==        Row: 1, admin, 240be518fabd2724ddb6f04eeb1da5967448d7e831c08c8fa822809f74c720a9, 系统管理员, ADMIN, 13800000000, admin@example.com, 1, 2026-04-22 21:02:55, 2026-04-22 21:03:20
+<==        Row: 2, doctor01, 240be518fabd2724ddb6f04eeb1da5967448d7e831c08c8fa822809f74c720a9, 李医生, MEDICAL, 13800000001, doctor01@example.com, 1, 2026-04-22 21:02:55, 2026-04-22 21:02:55
+<==        Row: 3, doctor02, 240be518fabd2724ddb6f04eeb1da5967448d7e831c08c8fa822809f74c720a9, 王护士, MEDICAL, 13800000002, doctor02@example.com, 1, 2026-04-22 21:02:55, 2026-04-22 21:02:55
+<==        Row: 4, family01, 240be518fabd2724ddb6f04eeb1da5967448d7e831c08c8fa822809f74c720a9, 张家属, FAMILY, 13800000003, family01@example.com, 1, 2026-04-22 21:02:55, 2026-04-22 21:02:55
+<==        Row: 5, family02, 240be518fabd2724ddb6f04eeb1da5967448d7e831c08c8fa822809f74c720a9, 刘家属, FAMILY, 13800000004, family02@example.com, 1, 2026-04-22 21:02:55, 2026-04-22 21:02:55
+<==        Row: 6, 123, $2a$10$3dJt9.8a4Hb4uQ3utEXvwe9UvG.XP1c5i2iVeJVHgZ4xdAwR2U21S, 王涛, MEDICAL, 123, 132@13, 1, 2026-04-22 21:04:51, 2026-04-22 21:04:51
+<==        Row: 7, 213, $2a$10$k.U6KBJrLgFM.j55IGMqquM.cMpeXk/cV3kYunr0l9Y/PQX7us.7O, 小王涛, FAMILY, 2121212121, 213@213, 1, 2026-04-22 21:32:16, 2026-04-22 21:32:16
+<==      Total: 7
+Closing non transactional SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@7245863d]
+Creating a new SqlSession
+SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@7afe8319] was not registered for synchronization because synchronization is not active
+JDBC Connection [HikariProxyConnection@1199847227 wrapping com.mysql.cj.jdbc.ConnectionImpl@1509001b] will not be managed by Spring
+==>  Preparing: SELECT p.*, m.real_name AS responsible_medical_name, f.real_name AS family_user_name FROM patient p LEFT JOIN sys_user m ON p.responsible_medical_id = m.id LEFT JOIN sys_user f ON p.family_user_id = f.id WHERE p.deleted = 0 ORDER BY FIELD(p.risk_level, 'HIGH', 'MEDIUM', 'LOW'), p.updated_at DESC
+==> Parameters: 
+<==    Columns: id, name, gender, age, id_card, phone, guardian_name, guardian_phone, address, diagnosis_type, risk_level, treatment_status, responsible_medical_id, family_user_id, remark, deleted, created_at, updated_at, responsible_medical_name, family_user_name
+<==        Row: 6, 小王涛, 男, 18, 123465879, 137137, 李勇, 123465498798, 无, 精神病, HIGH, FOLLOWING, 6, 7, 无, 0, 2026-04-22 21:34:40, 2026-04-22 21:34:40, 王涛, 小王涛
+<==        Row: 1, 张明, 男, 35, 110101198901010011, 13900000001, 张家属, 13800000003, 和平社区一号楼, 精神分裂症康复期, HIGH, FOLLOWING, 2, 4, 需重点关注服药规律, 0, 2026-04-22 21:02:55, 2026-04-22 21:02:55, 李医生, 张家属
+<==        Row: 4, 赵敏, 女, 50, 110101197401010044, 13900000004, 刘家属, 13800000004, 新城社区四号楼, 精神分裂症康复期, HIGH, WARNING, 3, 5, 睡眠波动，需定期随访, 0, 2026-04-22 21:02:55, 2026-04-22 21:02:55, 王护士, 刘家属
+<==        Row: 2, 李华, 女, 42, 110101198201010022, 13900000002, 李父, 13911110002, 康宁街道二号院, 双相情感障碍康复期, MEDIUM, STABLE, 2, null, 近期情绪平稳, 0, 2026-04-22 21:02:55, 2026-04-22 21:02:55, 李医生, null
+<==        Row: 5, 陈刚, 男, 47, 110101197701010055, 13900000005, 陈妻, 13911110005, 健康路五号院, 抑郁障碍康复期, MEDIUM, FOLLOWING, 3, null, 家属配合度较好, 0, 2026-04-22 21:02:55, 2026-04-22 21:02:55, 王护士, null
+<==        Row: 3, 王强, 男, 29, 110101199501010033, 13900000003, 王母, 13911110003, 阳光小区三号楼, 精神障碍康复随访, LOW, STABLE, 2, null, 能够正常参加社区活动, 0, 2026-04-22 21:02:55, 2026-04-22 21:02:55, 李医生, null
+<==      Total: 6
+Closing non transactional SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@7afe8319]
+Creating a new SqlSession
+SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@69e54229] was not registered for synchronization because synchronization is not active
+JDBC Connection [HikariProxyConnection@902039378 wrapping com.mysql.cj.jdbc.ConnectionImpl@1509001b] will not be managed by Spring
+==>  Preparing: SELECT * FROM sys_user WHERE role = ? AND status = 1 ORDER BY real_name ASC
+==> Parameters: MEDICAL(String)
+<==    Columns: id, username, password_hash, real_name, role, phone, email, status, created_at, updated_at
+<==        Row: 2, doctor01, 240be518fabd2724ddb6f04eeb1da5967448d7e831c08c8fa822809f74c720a9, 李医生, MEDICAL, 13800000001, doctor01@example.com, 1, 2026-04-22 21:02:55, 2026-04-22 21:02:55
+<==        Row: 3, doctor02, 240be518fabd2724ddb6f04eeb1da5967448d7e831c08c8fa822809f74c720a9, 王护士, MEDICAL, 13800000002, doctor02@example.com, 1, 2026-04-22 21:02:55, 2026-04-22 21:02:55
+<==        Row: 6, 123, $2a$10$3dJt9.8a4Hb4uQ3utEXvwe9UvG.XP1c5i2iVeJVHgZ4xdAwR2U21S, 王涛, MEDICAL, 123, 132@13, 1, 2026-04-22 21:04:51, 2026-04-22 21:04:51
+<==      Total: 3
+Closing non transactional SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@69e54229]
+Creating a new SqlSession
+SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@7e8cff57] was not registered for synchronization because synchronization is not active
+JDBC Connection [HikariProxyConnection@1035669157 wrapping com.mysql.cj.jdbc.ConnectionImpl@1509001b] will not be managed by Spring
+==>  Preparing: SELECT * FROM sys_user WHERE role = ? AND status = 1 ORDER BY real_name ASC
+==> Parameters: FAMILY(String)
+<==    Columns: id, username, password_hash, real_name, role, phone, email, status, created_at, updated_at
+<==        Row: 5, family02, 240be518fabd2724ddb6f04eeb1da5967448d7e831c08c8fa822809f74c720a9, 刘家属, FAMILY, 13800000004, family02@example.com, 1, 2026-04-22 21:02:55, 2026-04-22 21:02:55
+<==        Row: 7, 213, $2a$10$k.U6KBJrLgFM.j55IGMqquM.cMpeXk/cV3kYunr0l9Y/PQX7us.7O, 小王涛, FAMILY, 2121212121, 213@213, 1, 2026-04-22 21:32:16, 2026-04-22 21:32:16
+<==        Row: 4, family01, 240be518fabd2724ddb6f04eeb1da5967448d7e831c08c8fa822809f74c720a9, 张家属, FAMILY, 13800000003, family01@example.com, 1, 2026-04-22 21:02:55, 2026-04-22 21:02:55
+<==      Total: 3
+Closing non transactional SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@7e8cff57]
+Creating a new SqlSession
+SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@2442ea42] was not registered for synchronization because synchronization is not active
+JDBC Connection [HikariProxyConnection@455172418 wrapping com.mysql.cj.jdbc.ConnectionImpl@1509001b] will not be managed by Spring
+==>  Preparing: SELECT fr.*, p.name AS patient_name, u.real_name AS medical_name, fp.plan_date AS plan_date, fp.followup_type AS followup_type FROM followup_record fr JOIN patient p ON fr.patient_id = p.id AND p.deleted = 0 JOIN sys_user u ON fr.medical_id = u.id JOIN followup_plan fp ON fr.plan_id = fp.id ORDER BY fr.followup_date DESC, fr.id DESC
+==> Parameters: 
+<==    Columns: id, plan_id, patient_id, medical_id, followup_date, mood_status, medication_status, sleep_status, abnormal_behavior, rehabilitation_status, followup_result, next_advice, created_at, updated_at, patient_name, medical_name, plan_date, followup_type
+<==        Row: 1, 1, 1, 2, 2026-04-17, 情绪略有波动，可沟通, 偶有漏服，家属已提醒, 夜间睡眠较浅, 未发现明显异常行为, 生活自理基本正常, 继续随访，提醒规律服药, 一周后复查服药情况, 2026-04-22 21:02:55, 2026-04-22 21:02:55, 张明, 李医生, 2026-04-17, PHONE
+<==        Row: 2, 5, 5, 3, 2026-04-12, 情绪稳定, 按医嘱服药, 睡眠正常, 无异常行为, 能参与家庭活动, 恢复情况较好, 保持当前康复计划, 2026-04-22 21:02:55, 2026-04-22 21:02:55, 陈刚, 王护士, 2026-04-12, PHONE
+<==        Row: 3, 6, 2, 2, 2026-04-10, 情绪平稳, 服药规律, 睡眠良好, 无异常, 自理能力良好, 状态稳定, 按期门诊复查, 2026-04-22 21:02:55, 2026-04-22 21:02:55, 李华, 李医生, 2026-04-10, PHONE
+<==        Row: 4, 7, 4, 3, 2026-04-02, 焦虑增加, 服药基本规律, 入睡困难, 夜间走动增多, 需家属陪同外出, 建议增加家庭观察, 必要时联系医生, 2026-04-22 21:02:55, 2026-04-22 21:02:55, 赵敏, 王护士, 2026-04-02, HOME_VISIT
+<==        Row: 5, 8, 3, 2, 2026-03-23, 情绪积极, 服药规律, 睡眠正常, 无异常, 社区活动参与良好, 康复趋势良好, 继续参加社区活动, 2026-04-22 21:02:55, 2026-04-22 21:02:55, 王强, 李医生, 2026-03-23, ONLINE
+<==      Total: 5
+Closing non transactional SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@2442ea42]
+Creating a new SqlSession
+SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@193c48ff] was not registered for synchronization because synchronization is not active
+JDBC Connection [HikariProxyConnection@245348021 wrapping com.mysql.cj.jdbc.ConnectionImpl@1509001b] will not be managed by Spring
+==>  Preparing: SELECT fr.*, p.name AS patient_name, u.real_name AS medical_name, fp.plan_date AS plan_date, fp.followup_type AS followup_type FROM followup_record fr JOIN patient p ON fr.patient_id = p.id AND p.deleted = 0 JOIN sys_user u ON fr.medical_id = u.id JOIN followup_plan fp ON fr.plan_id = fp.id ORDER BY fr.followup_date DESC, fr.id DESC
+==> Parameters: 
+<==    Columns: id, plan_id, patient_id, medical_id, followup_date, mood_status, medication_status, sleep_status, abnormal_behavior, rehabilitation_status, followup_result, next_advice, created_at, updated_at, patient_name, medical_name, plan_date, followup_type
+<==        Row: 1, 1, 1, 2, 2026-04-17, 情绪略有波动，可沟通, 偶有漏服，家属已提醒, 夜间睡眠较浅, 未发现明显异常行为, 生活自理基本正常, 继续随访，提醒规律服药, 一周后复查服药情况, 2026-04-22 21:02:55, 2026-04-22 21:02:55, 张明, 李医生, 2026-04-17, PHONE
+<==        Row: 2, 5, 5, 3, 2026-04-12, 情绪稳定, 按医嘱服药, 睡眠正常, 无异常行为, 能参与家庭活动, 恢复情况较好, 保持当前康复计划, 2026-04-22 21:02:55, 2026-04-22 21:02:55, 陈刚, 王护士, 2026-04-12, PHONE
+<==        Row: 3, 6, 2, 2, 2026-04-10, 情绪平稳, 服药规律, 睡眠良好, 无异常, 自理能力良好, 状态稳定, 按期门诊复查, 2026-04-22 21:02:55, 2026-04-22 21:02:55, 李华, 李医生, 2026-04-10, PHONE
+<==        Row: 4, 7, 4, 3, 2026-04-02, 焦虑增加, 服药基本规律, 入睡困难, 夜间走动增多, 需家属陪同外出, 建议增加家庭观察, 必要时联系医生, 2026-04-22 21:02:55, 2026-04-22 21:02:55, 赵敏, 王护士, 2026-04-02, HOME_VISIT
+<==        Row: 5, 8, 3, 2, 2026-03-23, 情绪积极, 服药规律, 睡眠正常, 无异常, 社区活动参与良好, 康复趋势良好, 继续参加社区活动, 2026-04-22 21:02:55, 2026-04-22 21:02:55, 王强, 李医生, 2026-03-23, ONLINE
+<==      Total: 5
+Closing non transactional SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@193c48ff]
+Creating a new SqlSession
+SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@7d114d75] was not registered for synchronization because synchronization is not active
+JDBC Connection [HikariProxyConnection@1886887700 wrapping com.mysql.cj.jdbc.ConnectionImpl@1509001b] will not be managed by Spring
+==>  Preparing: SELECT fp.*, p.name AS patient_name, p.risk_level AS risk_level, u.real_name AS medical_name FROM followup_plan fp JOIN patient p ON fp.patient_id = p.id AND p.deleted = 0 JOIN sys_user u ON fp.medical_id = u.id ORDER BY fp.plan_date ASC, fp.id DESC
+==> Parameters: 
+<==    Columns: id, patient_id, medical_id, plan_date, followup_type, plan_content, status, created_at, updated_at, patient_name, risk_level, medical_name
+<==        Row: 8, 3, 2, 2026-03-23, ONLINE, 线上随访社区活动情况, COMPLETED, 2026-04-22 21:02:55, 2026-04-22 21:02:55, 王强, LOW, 李医生
+<==        Row: 7, 4, 3, 2026-04-02, HOME_VISIT, 入户观察睡眠和行为, COMPLETED, 2026-04-22 21:02:55, 2026-04-22 21:02:55, 赵敏, HIGH, 王护士
+<==        Row: 6, 2, 2, 2026-04-10, PHONE, 电话确认稳定情况, COMPLETED, 2026-04-22 21:02:55, 2026-04-22 21:02:55, 李华, MEDIUM, 李医生
+<==        Row: 5, 5, 3, 2026-04-12, PHONE, 电话随访情绪变化, COMPLETED, 2026-04-22 21:02:55, 2026-04-22 21:02:55, 陈刚, MEDIUM, 王护士
+<==        Row: 1, 1, 2, 2026-04-17, PHONE, 电话确认近期服药和睡眠情况, COMPLETED, 2026-04-22 21:02:55, 2026-04-22 21:02:55, 张明, HIGH, 李医生
+<==        Row: 3, 3, 2, 2026-04-20, ONLINE, 线上了解社区活动参与情况, PENDING, 2026-04-22 21:02:55, 2026-04-22 21:02:55, 王强, LOW, 李医生
+<==        Row: 9, 6, 6, 2026-04-23, HOME_VISIT, 无, PENDING, 2026-04-22 21:34:55, 2026-04-22 21:34:55, 小王涛, HIGH, 王涛
+<==        Row: 4, 4, 3, 2026-04-23, HOME_VISIT, 入户了解睡眠和异常行为情况, PENDING, 2026-04-22 21:02:55, 2026-04-22 21:02:55, 赵敏, HIGH, 王护士
+<==        Row: 2, 2, 2, 2026-04-24, OUTPATIENT, 门诊复查前随访提醒, PENDING, 2026-04-22 21:02:55, 2026-04-22 21:02:55, 李华, MEDIUM, 李医生
+<==      Total: 9
+Closing non transactional SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@7d114d75]
+Creating a new SqlSession
+SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@5785dfca] was not registered for synchronization because synchronization is not active
+JDBC Connection [HikariProxyConnection@1781304869 wrapping com.mysql.cj.jdbc.ConnectionImpl@1509001b] will not be managed by Spring
+==>  Preparing: SELECT fr.*, p.name AS patient_name, u.real_name AS medical_name, fp.plan_date AS plan_date, fp.followup_type AS followup_type FROM followup_record fr JOIN patient p ON fr.patient_id = p.id AND p.deleted = 0 JOIN sys_user u ON fr.medical_id = u.id JOIN followup_plan fp ON fr.plan_id = fp.id ORDER BY fr.followup_date DESC, fr.id DESC
+==> Parameters: 
+<==    Columns: id, plan_id, patient_id, medical_id, followup_date, mood_status, medication_status, sleep_status, abnormal_behavior, rehabilitation_status, followup_result, next_advice, created_at, updated_at, patient_name, medical_name, plan_date, followup_type
+<==        Row: 1, 1, 1, 2, 2026-04-17, 情绪略有波动，可沟通, 偶有漏服，家属已提醒, 夜间睡眠较浅, 未发现明显异常行为, 生活自理基本正常, 继续随访，提醒规律服药, 一周后复查服药情况, 2026-04-22 21:02:55, 2026-04-22 21:02:55, 张明, 李医生, 2026-04-17, PHONE
+<==        Row: 2, 5, 5, 3, 2026-04-12, 情绪稳定, 按医嘱服药, 睡眠正常, 无异常行为, 能参与家庭活动, 恢复情况较好, 保持当前康复计划, 2026-04-22 21:02:55, 2026-04-22 21:02:55, 陈刚, 王护士, 2026-04-12, PHONE
+<==        Row: 3, 6, 2, 2, 2026-04-10, 情绪平稳, 服药规律, 睡眠良好, 无异常, 自理能力良好, 状态稳定, 按期门诊复查, 2026-04-22 21:02:55, 2026-04-22 21:02:55, 李华, 李医生, 2026-04-10, PHONE
+<==        Row: 4, 7, 4, 3, 2026-04-02, 焦虑增加, 服药基本规律, 入睡困难, 夜间走动增多, 需家属陪同外出, 建议增加家庭观察, 必要时联系医生, 2026-04-22 21:02:55, 2026-04-22 21:02:55, 赵敏, 王护士, 2026-04-02, HOME_VISIT
+<==        Row: 5, 8, 3, 2, 2026-03-23, 情绪积极, 服药规律, 睡眠正常, 无异常, 社区活动参与良好, 康复趋势良好, 继续参加社区活动, 2026-04-22 21:02:55, 2026-04-22 21:02:55, 王强, 李医生, 2026-03-23, ONLINE
+<==      Total: 5
+Closing non transactional SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@5785dfca]
+Creating a new SqlSession
+SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@73de938b] was not registered for synchronization because synchronization is not active
+JDBC Connection [HikariProxyConnection@1091588696 wrapping com.mysql.cj.jdbc.ConnectionImpl@1509001b] will not be managed by Spring
+==>  Preparing: SELECT fp.*, p.name AS patient_name, p.risk_level AS risk_level, u.real_name AS medical_name FROM followup_plan fp JOIN patient p ON fp.patient_id = p.id AND p.deleted = 0 JOIN sys_user u ON fp.medical_id = u.id ORDER BY fp.plan_date ASC, fp.id DESC
+==> Parameters: 
+<==    Columns: id, patient_id, medical_id, plan_date, followup_type, plan_content, status, created_at, updated_at, patient_name, risk_level, medical_name
+<==        Row: 8, 3, 2, 2026-03-23, ONLINE, 线上随访社区活动情况, COMPLETED, 2026-04-22 21:02:55, 2026-04-22 21:02:55, 王强, LOW, 李医生
+<==        Row: 7, 4, 3, 2026-04-02, HOME_VISIT, 入户观察睡眠和行为, COMPLETED, 2026-04-22 21:02:55, 2026-04-22 21:02:55, 赵敏, HIGH, 王护士
+<==        Row: 6, 2, 2, 2026-04-10, PHONE, 电话确认稳定情况, COMPLETED, 2026-04-22 21:02:55, 2026-04-22 21:02:55, 李华, MEDIUM, 李医生
+<==        Row: 5, 5, 3, 2026-04-12, PHONE, 电话随访情绪变化, COMPLETED, 2026-04-22 21:02:55, 2026-04-22 21:02:55, 陈刚, MEDIUM, 王护士
+<==        Row: 1, 1, 2, 2026-04-17, PHONE, 电话确认近期服药和睡眠情况, COMPLETED, 2026-04-22 21:02:55, 2026-04-22 21:02:55, 张明, HIGH, 李医生
+<==        Row: 3, 3, 2, 2026-04-20, ONLINE, 线上了解社区活动参与情况, PENDING, 2026-04-22 21:02:55, 2026-04-22 21:02:55, 王强, LOW, 李医生
+<==        Row: 9, 6, 6, 2026-04-23, HOME_VISIT, 无, PENDING, 2026-04-22 21:34:55, 2026-04-22 21:34:55, 小王涛, HIGH, 王涛
+<==        Row: 4, 4, 3, 2026-04-23, HOME_VISIT, 入户了解睡眠和异常行为情况, PENDING, 2026-04-22 21:02:55, 2026-04-22 21:02:55, 赵敏, HIGH, 王护士
+<==        Row: 2, 2, 2, 2026-04-24, OUTPATIENT, 门诊复查前随访提醒, PENDING, 2026-04-22 21:02:55, 2026-04-22 21:02:55, 李华, MEDIUM, 李医生
+<==      Total: 9
+Closing non transactional SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@73de938b]

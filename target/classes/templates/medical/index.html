@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="zh-CN" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/head :: head('医护首页')}"></head>
+<body>
+<div th:replace="~{fragments/navbar :: navbar}"></div>
+<div th:replace="~{fragments/sidebar :: mobileSidebar('index')}"></div>
+<div class="app-wrapper">
+    <div th:replace="~{fragments/sidebar :: sidebar('index')}"></div>
+    <main class="container-fluid page-shell app-main">
+    <div th:replace="~{fragments/layout :: alerts}"></div>
+    <div class="page-heading">
+        <div><h1>医护人员首页</h1><p>管理本人负责患者、随访计划、随访记录和康复评估。</p></div>
+        <a class="btn btn-primary" th:href="@{/medical/plans/add}">新增随访计划</a>
+    </div>
+    <div class="metric-grid">
+        <div class="metric-card"><span>负责患者</span><strong th:text="${stats.patientTotal}">0</strong></div>
+        <div class="metric-card danger"><span>高风险患者</span><strong th:text="${stats.highRiskCount}">0</strong></div>
+        <div class="metric-card"><span>待随访</span><strong th:text="${stats.pendingPlanCount}">0</strong></div>
+        <div class="metric-card warning"><span>逾期随访</span><strong th:text="${stats.overduePlanCount}">0</strong></div>
+    </div>
+    <div class="row g-4">
+        <div class="col-lg-7">
+            <section class="content-section">
+                <div class="section-title"><h2>近期待随访</h2><a th:href="@{/medical/plans}">更多</a></div>
+                <div class="table-responsive">
+                    <table class="table table-hover align-middle">
+                        <thead><tr><th>患者</th><th>日期</th><th>方式</th><th>状态</th><th>操作</th></tr></thead>
+                        <tbody>
+                        <tr th:each="p : ${plans}" th:classappend="${p.overdue} ? 'table-warning'">
+                            <td th:text="${p.patientName}">患者</td><td th:text="${p.planDate}">日期</td><td th:text="${p.followupTypeLabel}">方式</td>
+                            <td><span class="badge text-bg-light border" th:text="${p.effectiveStatusLabel}">状态</span></td>
+                            <td><a class="btn btn-sm btn-outline-success" th:if="${p.status == 'PENDING'}" th:href="@{/medical/records/add/{id}(id=${p.id})}">填写记录</a></td>
+                        </tr>
+                        <tr th:if="${#lists.isEmpty(plans)}"><td colspan="5" class="text-center text-muted">暂无提醒</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+        </div>
+        <div class="col-lg-5">
+            <section class="content-section">
+                <div class="section-title"><h2>高风险患者</h2><a th:href="@{/medical/patients(riskLevel='HIGH')}">查看</a></div>
+                <div class="list-group list-group-flush">
+                    <a class="list-group-item list-group-item-action" th:each="p : ${highRiskPatients}" th:href="@{/medical/patients/{id}(id=${p.id})}">
+                        <div class="d-flex justify-content-between"><strong th:text="${p.name}">患者</strong><span class="badge text-bg-danger">高风险</span></div>
+                        <small class="text-muted" th:text="${p.treatmentStatusLabel}">随访中</small>
+                    </a>
+                    <div class="text-muted text-center py-3" th:if="${#lists.isEmpty(highRiskPatients)}">暂无高风险患者</div>
+                </div>
+            </section>
+        </div>
+    </div>
+</main>
+</div>
+<div th:replace="~{fragments/scripts :: scripts}"></div>
+</body>
+</html>

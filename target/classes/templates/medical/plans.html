@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="zh-CN" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/head :: head('随访计划')}"></head>
+<body>
+<div th:replace="~{fragments/navbar :: navbar}"></div>
+<div th:replace="~{fragments/sidebar :: mobileSidebar('plans')}"></div>
+<div class="app-wrapper">
+    <div th:replace="~{fragments/sidebar :: sidebar('plans')}"></div>
+    <main class="container-fluid page-shell app-main">
+    <div th:replace="~{fragments/layout :: alerts}"></div>
+    <div class="page-heading"><div><h1>我的随访计划</h1><p>制定、编辑、取消和完成随访计划。</p></div><a class="btn btn-primary" th:href="@{/medical/plans/add}">新增计划</a></div>
+    <section class="content-section">
+        <form class="row g-2 filter-form" method="get" th:action="@{/medical/plans}">
+            <div class="col-md-3"><select class="form-select" name="status"><option value="">全部状态</option><option th:each="s : ${planStatuses}" th:value="${s.key}" th:text="${s.value}" th:selected="${status == s.key}"></option></select></div>
+            <div class="col-auto"><button class="btn btn-primary">筛选</button></div>
+        </form>
+        <div class="table-responsive mt-3">
+            <table class="table table-hover align-middle">
+                <thead><tr><th>患者</th><th>计划日期</th><th>方式</th><th>状态</th><th>内容</th><th>操作</th></tr></thead>
+                <tbody>
+                <tr th:each="p : ${plans}" th:classappend="${p.overdue} ? 'table-warning'">
+                    <td th:text="${p.patientName}">患者</td><td th:text="${p.planDate}">日期</td><td th:text="${p.followupTypeLabel}">方式</td>
+                    <td><span class="badge text-bg-light border" th:text="${p.effectiveStatusLabel}">状态</span></td><td th:text="${p.planContent}">内容</td>
+                    <td class="table-actions">
+                        <a class="btn btn-sm btn-outline-primary" th:href="@{/medical/plans/{id}/edit(id=${p.id})}">编辑</a>
+                        <a class="btn btn-sm btn-outline-success" th:if="${p.status == 'PENDING'}" th:href="@{/medical/records/add/{id}(id=${p.id})}">填写记录</a>
+                        <form th:if="${p.status == 'PENDING'}" th:action="@{/medical/plans/{id}/cancel(id=${p.id})}" method="post"><button class="btn btn-sm btn-outline-warning">取消</button></form>
+                    </td>
+                </tr>
+                </tbody>
+            </table>
+        </div>
+    </section>
+</main>
+</div>
+<div th:replace="~{fragments/scripts :: scripts}"></div>
+</body>
+</html>

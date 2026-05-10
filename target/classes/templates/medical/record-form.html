@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="zh-CN" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/head :: head('填写随访记录')}"></head>
+<body>
+<div th:replace="~{fragments/navbar :: navbar}"></div>
+<div th:replace="~{fragments/sidebar :: mobileSidebar('records')}"></div>
+<div class="app-wrapper">
+    <div th:replace="~{fragments/sidebar :: sidebar('records')}"></div>
+    <main class="container page-shell narrow app-main">
+    <div th:replace="~{fragments/layout :: alerts}"></div>
+    <div class="page-heading"><div><h1>填写随访记录</h1><p th:text="|患者：${plan.patientName}，计划日期：${plan.planDate}|">计划信息</p></div></div>
+    <section class="content-section">
+        <form th:action="@{/medical/records/save/{id}(id=${plan.id})}" method="post">
+            <div class="mb-3"><label class="form-label">随访日期</label><input class="form-control" type="date" name="followupDate" th:value="${record.followupDate}" required></div>
+            <div class="mb-3"><label class="form-label">情绪状态</label><input class="form-control" name="moodStatus" required></div>
+            <div class="mb-3"><label class="form-label">服药情况</label><input class="form-control" name="medicationStatus" required></div>
+            <div class="mb-3"><label class="form-label">睡眠情况</label><input class="form-control" name="sleepStatus" required></div>
+            <div class="mb-3"><label class="form-label">异常行为</label><textarea class="form-control" name="abnormalBehavior" rows="2"></textarea></div>
+            <div class="mb-3"><label class="form-label">康复状态</label><textarea class="form-control" name="rehabilitationStatus" rows="2"></textarea></div>
+            <div class="mb-3"><label class="form-label">随访结果</label><textarea class="form-control" name="followupResult" rows="3" required></textarea></div>
+            <div class="mb-3"><label class="form-label">下次建议</label><textarea class="form-control" name="nextAdvice" rows="3"></textarea></div>
+            <div class="form-actions"><a class="btn btn-outline-secondary" th:href="@{/medical/plans}">返回</a><button class="btn btn-primary">保存记录</button></div>
+        </form>
+    </section>
+</main>
+</div>
+<div th:replace="~{fragments/scripts :: scripts}"></div>
+</body>
+</html>

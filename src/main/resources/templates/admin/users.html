@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="zh-CN" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/head :: head('用户管理')}"></head>
+<body>
+<div th:replace="~{fragments/navbar :: navbar}"></div>
+<div th:replace="~{fragments/sidebar :: mobileSidebar('users')}"></div>
+<div class="app-wrapper">
+    <div th:replace="~{fragments/sidebar :: sidebar('users')}"></div>
+    <main class="container-fluid page-shell app-main">
+    <div th:replace="~{fragments/layout :: alerts}"></div>
+    <div class="page-heading">
+        <div><h1>用户管理</h1><p>维护管理员、医护人员和患者家属账号。</p></div>
+    </div>
+    <section class="content-section">
+        <form class="row g-2 filter-form" method="get" th:action="@{/admin/users}">
+            <div class="col-md-3">
+                <select class="form-select" name="role">
+                    <option value="">全部角色</option>
+                    <option th:each="r : ${roles}" th:value="${r.key}" th:text="${r.value}" th:selected="${queryRole == r.key}"></option>
+                </select>
+            </div>
+            <div class="col-auto"><button class="btn btn-primary" type="submit">筛选</button></div>
+            <div class="col-auto"><a class="btn btn-outline-secondary" th:href="@{/admin/users}">重置</a></div>
+        </form>
+    </section>
+    <div class="row g-4">
+        <div class="col-lg-8">
+            <section class="content-section">
+                <div class="table-responsive">
+                    <table class="table table-hover align-middle">
+                        <thead><tr><th>ID</th><th>用户名</th><th>姓名</th><th>角色</th><th>电话</th><th>状态</th><th>操作</th></tr></thead>
+                        <tbody>
+                        <tr th:each="u : ${users}">
+                            <td th:text="${u.id}">1</td>
+                            <td th:text="${u.username}">admin</td>
+                            <td th:text="${u.realName}">姓名</td>
+                            <td th:text="${u.roleLabel}">角色</td>
+                            <td th:text="${u.phone}">电话</td>
+                            <td><span class="badge" th:classappend="${u.enabled} ? 'text-bg-success' : 'text-bg-secondary'" th:text="${u.statusLabel}">启用</span></td>
+                            <td class="table-actions">
+                                <a class="btn btn-sm btn-outline-primary" th:href="@{/admin/users(editId=${u.id})}">编辑</a>
+                                <form th:action="@{/admin/users/{id}/status(id=${u.id})}" method="post">
+                                    <input type="hidden" name="status" th:value="${u.enabled} ? 0 : 1">
+                                    <button class="btn btn-sm btn-outline-warning" type="submit" th:text="${u.enabled} ? '禁用' : '启用'">禁用</button>
+                                </form>
+                                <form th:action="@{/admin/users/{id}/delete(id=${u.id})}" method="post" onsubmit="return confirm('确认删除该用户？')">
+                                    <button class="btn btn-sm btn-outline-danger" type="submit">删除</button>
+                                </form>
+                            </td>
+                        </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+        </div>
+        <div class="col-lg-4">
+            <section class="content-section">
+                <h2 th:text="${editUser.id == null} ? '新增用户' : '编辑用户'">新增用户</h2>
+                <form th:action="@{/admin/users/save}" method="post">
+                    <input type="hidden" name="id" th:value="${editUser.id}">
+                    <div class="mb-3">
+                        <label class="form-label">用户名</label>
+                        <input class="form-control" name="username" th:value="${editUser.username}" th:readonly="${editUser.id != null}" required>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label">姓名</label>
+                        <input class="form-control" name="realName" th:value="${editUser.realName}" required>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label">密码</label>
+                        <input class="form-control" type="password" name="password" th:required="${editUser.id == null}" placeholder="编辑时留空表示不修改">
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label">角色</label>
+                        <select class="form-select" name="role" required>
+                            <option th:each="r : ${roles}" th:value="${r.key}" th:text="${r.value}" th:selected="${editUser.role == r.key}"></option>
+                        </select>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label">电话</label>
+                        <input class="form-control" name="phone" th:value="${editUser.phone}">
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label">邮箱</label>
+                        <input class="form-control" type="email" name="email" th:value="${editUser.email}">
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label">状态</label>
+                        <select class="form-select" name="status">
+                            <option value="1" th:selected="${editUser.status == null or editUser.status == 1}">启用</option>
+                            <option value="0" th:selected="${editUser.status == 0}">禁用</option>
+                        </select>
+                    </div>
+                    <button class="btn btn-primary w-100" type="submit">保存</button>
+                </form>
+            </section>
+        </div>
+    </div>
+</main>
+</div>
+<div th:replace="~{fragments/scripts :: scripts}"></div>
+</body>
+</html>

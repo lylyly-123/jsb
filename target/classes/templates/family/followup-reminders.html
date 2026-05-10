@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="zh-CN" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/head :: head('随访提醒')}"></head>
+<body>
+<div th:replace="~{fragments/navbar :: navbar}"></div>
+<div th:replace="~{fragments/sidebar :: mobileSidebar('reminders')}"></div>
+<div class="app-wrapper">
+    <div th:replace="~{fragments/sidebar :: sidebar('reminders')}"></div>
+    <main class="container-fluid page-shell app-main">
+    <div class="page-heading"><div><h1>随访提醒</h1><p>查看绑定患者的计划安排。</p></div></div>
+    <section class="content-section">
+        <div class="table-responsive">
+            <table class="table table-hover align-middle">
+                <thead><tr><th>患者</th><th>计划日期</th><th>方式</th><th>状态</th><th>内容</th></tr></thead>
+                <tbody>
+                <tr th:each="p : ${plans}" th:classappend="${p.overdue} ? 'table-warning'">
+                    <td th:text="${p.patientName}">患者</td><td th:text="${p.planDate}">日期</td><td th:text="${p.followupTypeLabel}">方式</td><td th:text="${p.effectiveStatusLabel}">状态</td><td th:text="${p.planContent}">内容</td>
+                </tr>
+                <tr th:if="${#lists.isEmpty(plans)}"><td colspan="5" class="text-center text-muted">暂无随访提醒</td></tr>
+                </tbody>
+            </table>
+        </div>
+    </section>
+</main>
+</div>
+<div th:replace="~{fragments/scripts :: scripts}"></div>
+</body>
+</html>

@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="zh-CN" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/head :: head('康复评估')}"></head>
+<body>
+<div th:replace="~{fragments/navbar :: navbar}"></div>
+<div th:replace="~{fragments/sidebar :: mobileSidebar('evaluations')}"></div>
+<div class="app-wrapper">
+    <div th:replace="~{fragments/sidebar :: sidebar('evaluations')}"></div>
+    <main class="container page-shell narrow app-main">
+    <div th:replace="~{fragments/layout :: alerts}"></div>
+    <div class="page-heading"><div><h1>填写康复评估</h1><p th:text="|患者：${patient.name}|">患者</p></div></div>
+    <section class="content-section">
+        <form th:action="@{/medical/evaluations/save}" method="post" id="evaluationForm">
+            <input type="hidden" name="patientId" th:value="${evaluation.patientId}">
+            <div class="mb-3"><label class="form-label">评估日期</label><input class="form-control" type="date" name="evaluationDate" th:value="${evaluation.evaluationDate}" required></div>
+            <div class="row g-3">
+                <div class="col-md-6"><label class="form-label">生活自理评分（0-25）</label><input class="form-control eval-score" type="number" name="selfCareScore" min="0" max="25" required></div>
+                <div class="col-md-6"><label class="form-label">社会功能评分（0-25）</label><input class="form-control eval-score" type="number" name="socialFunctionScore" min="0" max="25" required></div>
+                <div class="col-md-6"><label class="form-label">服药依从评分（0-25）</label><input class="form-control eval-score" type="number" name="medicationComplianceScore" min="0" max="25" required></div>
+                <div class="col-md-6"><label class="form-label">情绪稳定评分（0-25）</label><input class="form-control eval-score" type="number" name="emotionalStabilityScore" min="0" max="25" required></div>
+            </div>
+            <div class="score-preview mt-3">当前总分：<strong id="scoreTotal">0</strong>，等级：<strong id="scoreLevel">较差</strong></div>
+            <div class="mb-3 mt-3"><label class="form-label">康复建议</label><textarea class="form-control" name="suggestion" rows="4"></textarea></div>
+            <div class="form-actions"><a class="btn btn-outline-secondary" th:href="@{/medical/evaluations}">返回</a><button class="btn btn-primary">保存评估</button></div>
+        </form>
+    </section>
+</main>
+</div>
+<div th:replace="~{fragments/scripts :: scripts}"></div>
+</body>
+</html>

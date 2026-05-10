@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="zh-CN" xmlns:th="http://www.thymeleaf.org">
+<body>
+<nav class="navbar navbar-expand-lg app-navbar" th:fragment="navbar">
+    <div class="container-fluid">
+        <button class="btn sidebar-toggle d-lg-none" type="button" data-bs-toggle="offcanvas" data-bs-target="#mobileSidebar" aria-label="打开菜单">
+            <i class="bi bi-list"></i>
+        </button>
+        <a class="navbar-brand app-brand" th:href="@{/}">
+            <span class="brand-icon"><i class="bi bi-heart-pulse"></i></span>
+            <span class="brand-text">精神病患者康复随访管理系统</span>
+        </a>
+        <div class="ms-auto d-flex align-items-center gap-3" th:if="${session.LOGIN_USER != null}">
+            <div class="navbar-user">
+                <span class="user-name" th:text="${session.LOGIN_USER.realName}">当前用户</span>
+                <span class="role-pill" th:text="${session.LOGIN_USER.roleLabel}">角色</span>
+            </div>
+            <a class="btn btn-sm btn-outline-light" th:href="@{/logout}">
+                <i class="bi bi-box-arrow-right me-1"></i>退出登录
+            </a>
+        </div>
+    </div>
+</nav>
+</body>
+</html>

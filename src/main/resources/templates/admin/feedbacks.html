@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="zh-CN" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/head :: head('家属反馈')}"></head>
+<body>
+<div th:replace="~{fragments/navbar :: navbar}"></div>
+<div th:replace="~{fragments/sidebar :: mobileSidebar('feedbacks')}"></div>
+<div class="app-wrapper">
+    <div th:replace="~{fragments/sidebar :: sidebar('feedbacks')}"></div>
+    <main class="container-fluid page-shell app-main">
+    <div class="page-heading"><div><h1>全部家属反馈</h1><p>查看家属提交的情绪、服药、睡眠和异常行为说明。</p></div></div>
+    <section class="content-section">
+        <div class="table-responsive">
+            <table class="table table-hover align-middle">
+                <thead><tr><th>患者</th><th>家属</th><th>日期</th><th>情绪</th><th>服药</th><th>睡眠</th><th>异常行为</th><th>其他</th></tr></thead>
+                <tbody>
+                <tr th:each="f : ${feedbacks}">
+                    <td th:text="${f.patientName}">患者</td><td th:text="${f.familyName}">家属</td><td th:text="${f.feedbackDate}">日期</td>
+                    <td th:text="${f.moodDescription}">情绪</td><td th:text="${f.medicationFeedback}">服药</td><td th:text="${f.sleepFeedback}">睡眠</td>
+                    <td th:text="${f.abnormalDescription}">异常</td><td th:text="${f.otherFeedback}">其他</td>
+                </tr>
+                </tbody>
+            </table>
+        </div>
+    </section>
+</main>
+</div>
+<div th:replace="~{fragments/scripts :: scripts}"></div>
+</body>
+</html>

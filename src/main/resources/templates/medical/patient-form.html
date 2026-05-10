@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="zh-CN" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/head :: head('患者表单')}"></head>
+<body>
+<div th:replace="~{fragments/navbar :: navbar}"></div>
+<div th:replace="~{fragments/sidebar :: mobileSidebar('patients')}"></div>
+<div class="app-wrapper">
+    <div th:replace="~{fragments/sidebar :: sidebar('patients')}"></div>
+    <main class="container page-shell narrow app-main">
+    <div th:replace="~{fragments/layout :: alerts}"></div>
+    <div class="page-heading"><div><h1 th:text="${patient.id == null} ? '新增患者' : '编辑患者'">患者表单</h1><p>仅记录随访管理所需的模拟康复信息。</p></div></div>
+    <section class="content-section">
+        <form th:action="@{/medical/patients/save}" method="post">
+            <input type="hidden" name="id" th:value="${patient.id}">
+            <div class="row g-3">
+                <div class="col-md-6"><label class="form-label">姓名</label><input class="form-control" name="name" th:value="${patient.name}" required></div>
+                <div class="col-md-6"><label class="form-label">性别</label><select class="form-select" name="gender" required><option value="男" th:selected="${patient.gender == '男'}">男</option><option value="女" th:selected="${patient.gender == '女'}">女</option></select></div>
+                <div class="col-md-6"><label class="form-label">年龄</label><input class="form-control" type="number" name="age" min="1" max="120" th:value="${patient.age}" required></div>
+                <div class="col-md-6"><label class="form-label">身份证号</label><input class="form-control" name="idCard" th:value="${patient.idCard}" required></div>
+                <div class="col-md-6"><label class="form-label">联系电话</label><input class="form-control" name="phone" th:value="${patient.phone}"></div>
+                <div class="col-md-6"><label class="form-label">疾病类型记录</label><input class="form-control" name="diagnosisType" th:value="${patient.diagnosisType}"></div>
+                <div class="col-md-6"><label class="form-label">监护人姓名</label><input class="form-control" name="guardianName" th:value="${patient.guardianName}"></div>
+                <div class="col-md-6"><label class="form-label">监护人电话</label><input class="form-control" name="guardianPhone" th:value="${patient.guardianPhone}"></div>
+                <div class="col-md-6"><label class="form-label">风险等级</label><select class="form-select" name="riskLevel" required><option th:each="r : ${riskLevels}" th:value="${r.key}" th:text="${r.value}" th:selected="${patient.riskLevel == r.key}"></option></select></div>
+                <div class="col-md-6"><label class="form-label">治疗状态</label><select class="form-select" name="treatmentStatus" required><option th:each="s : ${treatmentStatuses}" th:value="${s.key}" th:text="${s.value}" th:selected="${patient.treatmentStatus == s.key}"></option></select></div>
+                <div class="col-md-6"><label class="form-label">绑定家属账号</label><select class="form-select" name="familyUserId"><option value="">未绑定</option><option th:each="f : ${familyUsers}" th:value="${f.id}" th:text="${f.realName}" th:selected="${patient.familyUserId == f.id}"></option></select></div>
+                <div class="col-12"><label class="form-label">住址</label><input class="form-control" name="address" th:value="${patient.address}"></div>
+                <div class="col-12"><label class="form-label">备注</label><textarea class="form-control" name="remark" rows="3" th:text="${patient.remark}"></textarea></div>
+            </div>
+            <div class="form-actions"><a class="btn btn-outline-secondary" th:href="@{/medical/patients}">返回</a><button class="btn btn-primary" type="submit">保存</button></div>
+        </form>
+    </section>
+</main>
+</div>
+<div th:replace="~{fragments/scripts :: scripts}"></div>
+</body>
+</html>

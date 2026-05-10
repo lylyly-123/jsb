@@ -1,0 +1,108 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "https://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.example.mental.mapper.PatientMapper">
+    <sql id="patientColumns">
+        p.*, m.real_name AS responsible_medical_name, f.real_name AS family_user_name
+    </sql>
+
+    <sql id="patientJoin">
+        FROM patient p
+        LEFT JOIN sys_user m ON p.responsible_medical_id = m.id
+        LEFT JOIN sys_user f ON p.family_user_id = f.id
+    </sql>
+
+    <select id="findById" resultType="Patient">
+        SELECT <include refid="patientColumns"/>
+        <include refid="patientJoin"/>
+        WHERE p.id = #{id} AND p.deleted = 0
+    </select>
+
+    <select id="findAccessibleById" resultType="Patient">
+        SELECT <include refid="patientColumns"/>
+        <include refid="patientJoin"/>
+        WHERE p.id = #{id} AND p.deleted = 0
+        <if test="responsibleMedicalId != null">AND p.responsible_medical_id = #{responsibleMedicalId}</if>
+        <if test="familyUserId != null">AND p.family_user_id = #{familyUserId}</if>
+    </select>
+
+    <select id="findByFamilyUserId" resultType="Patient">
+        SELECT <include refid="patientColumns"/>
+        <include refid="patientJoin"/>
+        WHERE p.family_user_id = #{familyUserId} AND p.deleted = 0
+        ORDER BY p.id ASC
+        LIMIT 1
+    </select>
+
+    <select id="findAll" resultType="Patient">
+        SELECT <include refid="patientColumns"/>
+        <include refid="patientJoin"/>
+        <where>
+            p.deleted = 0
+            <if test="name != null and name != ''">AND p.name LIKE CONCAT('%', #{name}, '%')</if>
+            <if test="riskLevel != null and riskLevel != ''">AND p.risk_level = #{riskLevel}</if>
+            <if test="treatmentStatus != null and treatmentStatus != ''">AND p.treatment_status = #{treatmentStatus}</if>
+            <if test="responsibleMedicalId != null">AND p.responsible_medical_id = #{responsibleMedicalId}</if>
+            <if test="familyUserId != null">AND p.family_user_id = #{familyUserId}</if>
+        </where>
+        ORDER BY FIELD(p.risk_level, 'HIGH', 'MEDIUM', 'LOW'), p.updated_at DESC
+    </select>
+
+    <insert id="insert" parameterType="Patient" useGeneratedKeys="true" keyProperty="id">
+        INSERT INTO patient
+        (name, gender, age, id_card, phone, guardian_name, guardian_phone, address, diagnosis_type,
+         risk_level, treatment_status, responsible_medical_id, family_user_id, remark)
+        VALUES
+        (#{name}, #{gender}, #{age}, #{idCard}, #{phone}, #{guardianName}, #{guardianPhone}, #{address}, #{diagnosisType},
+         #{riskLevel}, #{treatmentStatus}, #{responsibleMedicalId}, #{familyUserId}, #{remark})
+    </insert>
+
+    <select id="countByIdCard" resultType="int">
+        SELECT COUNT(*) FROM patient
+        WHERE id_card = #{idCard} AND deleted = 0
+        <if test="excludeId != null">AND id != #{excludeId}</if>
+    </select>
+
+    <update id="update" parameterType="Patient">
+        UPDATE patient
+        SET name = #{name},
+            gender = #{gender},
+            age = #{age},
+            id_card = #{idCard},
+            phone = #{phone},
+            guardian_name = #{guardianName},
+            guardian_phone = #{guardianPhone},
+            address = #{address},
+            diagnosis_type = #{diagnosisType},
+            risk_level = #{riskLevel},
+            treatment_status = #{treatmentStatus},
+            responsible_medical_id = #{responsibleMedicalId},
+            family_user_id = #{familyUserId},
+            remark = #{remark}
+        WHERE id = #{id}
+    </update>
+
+    <update id="logicalDelete">
+        UPDATE patient SET deleted = 1 WHERE id = #{id}
+    </update>
+
+    <select id="countAll" resultType="int">
+        SELECT COUNT(*) FROM patient
+        WHERE deleted = 0
+        <if test="responsibleMedicalId != null">AND responsible_medical_id = #{responsibleMedicalId}</if>
+    </select>
+
+    <select id="countHighRisk" resultType="int">
+        SELECT COUNT(*) FROM patient
+        WHERE deleted = 0 AND risk_level = 'HIGH'
+        <if test="responsibleMedicalId != null">AND responsible_medical_id = #{responsibleMedicalId}</if>
+    </select>
+
+    <select id="countByRisk" resultType="map">
+        SELECT risk_level AS name, COUNT(*) AS value
+        FROM patient
+        WHERE deleted = 0
+        <if test="responsibleMedicalId != null">AND responsible_medical_id = #{responsibleMedicalId}</if>
+        GROUP BY risk_level
+    </select>
+</mapper>

@@ -1,0 +1,15 @@
+<!DOCTYPE html>
+<html lang="zh-CN" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/head :: head('错误')}"></head>
+<body>
+<div th:replace="~{fragments/navbar :: navbar}"></div>
+<main class="container py-5">
+    <div class="empty-state">
+        <h1 class="h4 mb-3">访问受限或页面不存在</h1>
+        <p class="text-muted" th:text="${message}">页面不存在或无权访问</p>
+        <a class="btn btn-primary" th:href="@{/}">返回首页</a>
+    </div>
+</main>
+<div th:replace="~{fragments/scripts :: scripts}"></div>
+</body>
+</html>

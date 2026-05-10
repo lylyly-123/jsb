@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="zh-CN" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/head :: head('统计分析')}"></head>
+<body>
+<div th:replace="~{fragments/navbar :: navbar}"></div>
+<div th:replace="~{fragments/sidebar :: mobileSidebar('statistics')}"></div>
+<div class="app-wrapper">
+    <div th:replace="~{fragments/sidebar :: sidebar('statistics')}"></div>
+    <main class="container-fluid page-shell app-main">
+        <div class="page-heading">
+            <div>
+                <h1>我的统计分析</h1>
+                <p>统计范围限定为本人负责患者，辅助医护人员安排随访工作。</p>
+            </div>
+        </div>
+        <div class="metric-grid">
+            <div class="metric-card"><span>我的患者</span><strong th:text="${stats.patientTotal}">0</strong></div>
+            <div class="metric-card danger"><span>高风险患者</span><strong th:text="${stats.highRiskCount}">0</strong></div>
+            <div class="metric-card"><span>待随访</span><strong th:text="${stats.pendingPlanCount}">0</strong></div>
+            <div class="metric-card"><span>已完成</span><strong th:text="${stats.completedPlanCount}">0</strong></div>
+            <div class="metric-card warning"><span>已逾期</span><strong th:text="${stats.overduePlanCount}">0</strong></div>
+            <div class="metric-card"><span>近7天记录</span><strong th:text="${stats.recentRecordCount}">0</strong></div>
+        </div>
+        <div class="row g-4">
+            <div class="col-xl-6"><section class="content-section"><h2>我的患者风险分布</h2><div class="chart-box"><canvas id="riskChart"></canvas></div></section></div>
+            <div class="col-xl-6"><section class="content-section"><h2>我的随访完成情况</h2><div class="chart-box"><canvas id="planStatusChart"></canvas></div></section></div>
+            <div class="col-xl-6"><section class="content-section"><h2>最近7天随访数量</h2><div class="chart-box"><canvas id="weeklyFollowupChart"></canvas></div></section></div>
+            <div class="col-xl-6"><section class="content-section"><h2>康复评估等级分布</h2><div class="chart-box"><canvas id="evaluationLevelChart"></canvas></div></section></div>
+        </div>
+        <div class="row g-4">
+            <div class="col-lg-4"><section class="content-section"><h2>风险等级明细</h2><table class="table table-hover align-middle"><tr th:each="row : ${stats.riskStats}"><td th:text="${riskLevels[row['name']] ?: row['name']}">风险</td><td th:text="${row['value']}">0</td></tr><tr th:if="${#lists.isEmpty(stats.riskStats)}"><td colspan="2" class="text-center text-muted">暂无数据</td></tr></table></section></div>
+            <div class="col-lg-4"><section class="content-section"><h2>随访状态明细</h2><table class="table table-hover align-middle"><tr th:each="row : ${stats.planStatusStats}"><td th:text="${planStatuses[row['name']] ?: row['name']}">状态</td><td th:text="${row['value']}">0</td></tr><tr th:if="${#lists.isEmpty(stats.planStatusStats)}"><td colspan="2" class="text-center text-muted">暂无数据</td></tr></table></section></div>
+            <div class="col-lg-4"><section class="content-section"><h2>最近7天记录</h2><table class="table table-hover align-middle"><tr th:each="row : ${stats.records7Days}"><td th:text="${row['name']}">日期</td><td th:text="${row['value']}">0</td></tr><tr th:if="${#lists.isEmpty(stats.records7Days)}"><td colspan="2" class="text-center text-muted">暂无数据</td></tr></table></section></div>
+        </div>
+    </main>
+</div>
+<div th:replace="~{fragments/scripts :: scripts}"></div>
+</body>
+</html>

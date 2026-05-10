@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="zh-CN" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/head :: head('家属反馈')}"></head>
+<body>
+<div th:replace="~{fragments/navbar :: navbar}"></div>
+<div th:replace="~{fragments/sidebar :: mobileSidebar('feedbacks')}"></div>
+<div class="app-wrapper">
+    <div th:replace="~{fragments/sidebar :: sidebar('feedbacks')}"></div>
+    <main class="container-fluid page-shell app-main">
+    <div class="page-heading"><div><h1>家属反馈</h1><p>查看本人负责患者的家属反馈。</p></div></div>
+    <section class="content-section">
+        <form class="row g-2 filter-form" method="get" th:action="@{/medical/feedbacks}">
+            <div class="col-md-3"><select class="form-select" name="patientId"><option value="">全部患者</option><option th:each="p : ${patients}" th:value="${p.id}" th:text="${p.name}" th:selected="${patientId == p.id}"></option></select></div>
+            <div class="col-auto"><button class="btn btn-primary">查询</button></div>
+        </form>
+        <div class="table-responsive mt-3"><table class="table table-hover align-middle"><thead><tr><th>患者</th><th>家属</th><th>日期</th><th>情绪</th><th>服药</th><th>睡眠</th><th>异常行为</th><th>其他</th></tr></thead><tbody><tr th:each="f : ${feedbacks}"><td th:text="${f.patientName}">患者</td><td th:text="${f.familyName}">家属</td><td th:text="${f.feedbackDate}">日期</td><td th:text="${f.moodDescription}">情绪</td><td th:text="${f.medicationFeedback}">服药</td><td th:text="${f.sleepFeedback}">睡眠</td><td th:text="${f.abnormalDescription}">异常</td><td th:text="${f.otherFeedback}">其他</td></tr></tbody></table></div>
+    </section>
+</main>
+</div>
+<div th:replace="~{fragments/scripts :: scripts}"></div>
+</body>
+</html>

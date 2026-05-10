@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="zh-CN" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/head :: head('提交反馈')}"></head>
+<body>
+<div th:replace="~{fragments/navbar :: navbar}"></div>
+<div th:replace="~{fragments/sidebar :: mobileSidebar('feedbacks')}"></div>
+<div class="app-wrapper">
+    <div th:replace="~{fragments/sidebar :: sidebar('feedbacks')}"></div>
+    <main class="container page-shell narrow app-main">
+    <div th:replace="~{fragments/layout :: alerts}"></div>
+    <div class="page-heading"><div><h1>提交家属反馈</h1><p th:text="${patient == null ? '当前账号未绑定患者' : '患者：' + patient.name}">患者</p></div></div>
+    <section class="content-section">
+        <form th:action="@{/family/feedbacks/save}" method="post">
+            <input type="hidden" name="patientId" th:value="${feedback.patientId}">
+            <div class="mb-3"><label class="form-label">反馈日期</label><input class="form-control" type="date" name="feedbackDate" th:value="${feedback.feedbackDate}" required></div>
+            <div class="mb-3"><label class="form-label">近期情绪</label><textarea class="form-control" name="moodDescription" rows="3" required></textarea></div>
+            <div class="mb-3"><label class="form-label">服药情况</label><textarea class="form-control" name="medicationFeedback" rows="3" required></textarea></div>
+            <div class="mb-3"><label class="form-label">睡眠情况</label><textarea class="form-control" name="sleepFeedback" rows="3" required></textarea></div>
+            <div class="mb-3"><label class="form-label">异常行为说明</label><textarea class="form-control" name="abnormalDescription" rows="3"></textarea></div>
+            <div class="mb-3"><label class="form-label">其他反馈</label><textarea class="form-control" name="otherFeedback" rows="3"></textarea></div>
+            <div class="form-actions"><a class="btn btn-outline-secondary" th:href="@{/family/feedbacks}">返回</a><button class="btn btn-primary" th:disabled="${patient == null}">提交反馈</button></div>
+        </form>
+    </section>
+</main>
+</div>
+<div th:replace="~{fragments/scripts :: scripts}"></div>
+</body>
+</html>

@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="zh-CN" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/head :: head('患者信息')}"></head>
+<body>
+<div th:replace="~{fragments/navbar :: navbar}"></div>
+<div th:replace="~{fragments/sidebar :: mobileSidebar('patient')}"></div>
+<div class="app-wrapper">
+    <div th:replace="~{fragments/sidebar :: sidebar('patient')}"></div>
+    <main class="container-fluid page-shell app-main">
+    <div class="page-heading"><div><h1>患者信息</h1><p>家属只能查看绑定患者的基础信息和部分随访摘要。</p></div></div>
+    <div class="alert alert-warning" th:if="${patient == null}">当前账号尚未绑定患者。</div>
+    <section class="content-section" th:if="${patient != null}">
+        <div class="detail-grid">
+            <div><span>姓名</span><strong th:text="${patient.name}">患者</strong></div>
+            <div><span>性别</span><strong th:text="${patient.gender}">性别</strong></div>
+            <div><span>年龄</span><strong th:text="${patient.age}">年龄</strong></div>
+            <div><span>风险等级</span><strong th:text="${patient.riskLevelLabel}">风险</strong></div>
+            <div><span>治疗状态</span><strong th:text="${patient.treatmentStatusLabel}">状态</strong></div>
+            <div><span>负责医护</span><strong th:text="${patient.responsibleMedicalName}">医护</strong></div>
+            <div><span>监护人</span><strong th:text="${patient.guardianName}">监护人</strong></div>
+            <div><span>监护人电话</span><strong th:text="${patient.guardianPhone}">电话</strong></div>
+        </div>
+    </section>
+    <section class="content-section" th:if="${patient != null}">
+        <h2>随访记录摘要</h2>
+        <div class="table-responsive">
+            <table class="table table-hover align-middle">
+                <thead><tr><th>日期</th><th>情绪</th><th>服药</th><th>睡眠</th><th>随访结果</th><th>建议</th></tr></thead>
+                <tbody><tr th:each="r : ${records}"><td th:text="${r.followupDate}">日期</td><td th:text="${r.moodStatus}">情绪</td><td th:text="${r.medicationStatus}">服药</td><td th:text="${r.sleepStatus}">睡眠</td><td th:text="${r.followupResult}">结果</td><td th:text="${r.nextAdvice}">建议</td></tr></tbody>
+            </table>
+        </div>
+    </section>
+</main>
+</div>
+<div th:replace="~{fragments/scripts :: scripts}"></div>
+</body>
+</html>

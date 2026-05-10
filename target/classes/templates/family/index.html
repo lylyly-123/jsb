@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="zh-CN" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/head :: head('家属首页')}"></head>
+<body>
+<div th:replace="~{fragments/navbar :: navbar}"></div>
+<div th:replace="~{fragments/sidebar :: mobileSidebar('index')}"></div>
+<div class="app-wrapper">
+    <div th:replace="~{fragments/sidebar :: sidebar('index')}"></div>
+    <main class="container-fluid page-shell app-main">
+    <div th:replace="~{fragments/layout :: alerts}"></div>
+    <div class="page-heading">
+        <div><h1>家属首页</h1><p>查看绑定患者信息、随访提醒并提交家庭观察反馈。</p></div>
+        <a class="btn btn-primary" th:href="@{/family/feedbacks/add}">提交反馈</a>
+    </div>
+    <div class="alert alert-warning" th:if="${patient == null}">当前家属账号尚未绑定患者，请联系管理员或负责医护人员。</div>
+    <section class="content-section" th:if="${patient != null}">
+        <h2>绑定患者</h2>
+        <div class="detail-grid">
+            <div><span>姓名</span><strong th:text="${patient.name}">患者</strong></div>
+            <div><span>风险等级</span><strong th:text="${patient.riskLevelLabel}">风险</strong></div>
+            <div><span>治疗状态</span><strong th:text="${patient.treatmentStatusLabel}">状态</strong></div>
+            <div><span>负责医护</span><strong th:text="${patient.responsibleMedicalName}">医护</strong></div>
+        </div>
+    </section>
+    <div class="row g-4">
+        <div class="col-lg-6">
+            <section class="content-section">
+                <div class="section-title"><h2>随访提醒</h2><a th:href="@{/family/reminders}">全部</a></div>
+                <table class="table table-hover align-middle"><tr th:each="p : ${plans}" th:classappend="${p.overdue} ? 'table-warning'"><td th:text="${p.planDate}">日期</td><td th:text="${p.followupTypeLabel}">方式</td><td th:text="${p.effectiveStatusLabel}">状态</td></tr><tr th:if="${#lists.isEmpty(plans)}"><td class="text-muted">暂无提醒</td></tr></table>
+            </section>
+        </div>
+        <div class="col-lg-6">
+            <section class="content-section">
+                <div class="section-title"><h2>我的反馈</h2><a th:href="@{/family/feedbacks}">全部</a></div>
+                <table class="table table-hover align-middle"><tr th:each="f : ${feedbacks}"><td th:text="${f.feedbackDate}">日期</td><td th:text="${f.moodDescription}">情绪</td></tr><tr th:if="${#lists.isEmpty(feedbacks)}"><td class="text-muted">暂无反馈</td></tr></table>
+            </section>
+        </div>
+    </div>
+</main>
+</div>
+<div th:replace="~{fragments/scripts :: scripts}"></div>
+</body>
+</html>

@@ -1,0 +1,70 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "https://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.example.mental.mapper.FollowupRecordMapper">
+    <sql id="recordColumns">
+        fr.*, p.name AS patient_name, u.real_name AS medical_name, fp.plan_date AS plan_date, fp.followup_type AS followup_type
+    </sql>
+
+    <sql id="recordJoin">
+        FROM followup_record fr
+        JOIN patient p ON fr.patient_id = p.id AND p.deleted = 0
+        JOIN sys_user u ON fr.medical_id = u.id
+        JOIN followup_plan fp ON fr.plan_id = fp.id
+    </sql>
+
+    <select id="findById" resultType="FollowupRecord">
+        SELECT <include refid="recordColumns"/>
+        <include refid="recordJoin"/>
+        WHERE fr.id = #{id}
+    </select>
+
+    <select id="findByPlanId" resultType="FollowupRecord">
+        SELECT <include refid="recordColumns"/>
+        <include refid="recordJoin"/>
+        WHERE fr.plan_id = #{planId}
+    </select>
+
+    <select id="findAll" resultType="FollowupRecord">
+        SELECT <include refid="recordColumns"/>
+        <include refid="recordJoin"/>
+        <where>
+            <if test="patientId != null">AND fr.patient_id = #{patientId}</if>
+            <if test="medicalId != null">AND fr.medical_id = #{medicalId}</if>
+            <if test="familyUserId != null">AND p.family_user_id = #{familyUserId}</if>
+            <if test="startDate != null">AND fr.followup_date &gt;= #{startDate}</if>
+            <if test="endDate != null">AND fr.followup_date &lt;= #{endDate}</if>
+        </where>
+        ORDER BY fr.followup_date DESC, fr.id DESC
+    </select>
+
+    <insert id="insert" parameterType="FollowupRecord" useGeneratedKeys="true" keyProperty="id">
+        INSERT INTO followup_record
+        (plan_id, patient_id, medical_id, followup_date, mood_status, medication_status, sleep_status,
+         abnormal_behavior, rehabilitation_status, followup_result, next_advice)
+        VALUES
+        (#{planId}, #{patientId}, #{medicalId}, #{followupDate}, #{moodStatus}, #{medicationStatus}, #{sleepStatus},
+         #{abnormalBehavior}, #{rehabilitationStatus}, #{followupResult}, #{nextAdvice})
+    </insert>
+
+    <select id="countByPatient" resultType="int">
+        SELECT COUNT(*) FROM followup_record WHERE patient_id = #{patientId}
+    </select>
+
+    <select id="countRecent" resultType="int">
+        SELECT COUNT(*) FROM followup_record fr
+        JOIN patient p ON fr.patient_id = p.id AND p.deleted = 0
+        WHERE fr.followup_date &gt;= #{startDate}
+        <if test="medicalId != null">AND fr.medical_id = #{medicalId}</if>
+    </select>
+
+    <select id="countLast7Days" resultType="map">
+        SELECT DATE_FORMAT(fr.followup_date, '%Y-%m-%d') AS name, COUNT(*) AS value
+        FROM followup_record fr
+        JOIN patient p ON fr.patient_id = p.id AND p.deleted = 0
+        WHERE fr.followup_date &gt;= #{startDate}
+        <if test="medicalId != null">AND fr.medical_id = #{medicalId}</if>
+        GROUP BY DATE_FORMAT(fr.followup_date, '%Y-%m-%d')
+        ORDER BY name ASC
+    </select>
+</mapper>

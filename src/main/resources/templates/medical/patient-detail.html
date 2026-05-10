@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="zh-CN" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/head :: head('患者详情')}"></head>
+<body>
+<div th:replace="~{fragments/navbar :: navbar}"></div>
+<div th:replace="~{fragments/sidebar :: mobileSidebar('patients')}"></div>
+<div class="app-wrapper">
+    <div th:replace="~{fragments/sidebar :: sidebar('patients')}"></div>
+    <main class="container-fluid page-shell app-main">
+    <div class="page-heading">
+        <div><h1 th:text="${patient.name}">患者姓名</h1><p th:text="${patient.diagnosisType}">康复随访</p></div>
+        <div class="button-row"><a class="btn btn-outline-primary" th:href="@{/medical/patients/{id}/edit(id=${patient.id})}">编辑</a><a class="btn btn-primary" th:href="@{/medical/plans/add(patientId=${patient.id})}">新增计划</a></div>
+    </div>
+    <section class="content-section">
+        <div class="detail-grid">
+            <div><span>性别</span><strong th:text="${patient.gender}">男</strong></div>
+            <div><span>年龄</span><strong th:text="${patient.age}">30</strong></div>
+            <div><span>身份证号</span><strong th:text="${patient.idCard}">证件</strong></div>
+            <div><span>风险等级</span><strong th:text="${patient.riskLevelLabel}">风险</strong></div>
+            <div><span>治疗状态</span><strong th:text="${patient.treatmentStatusLabel}">状态</strong></div>
+            <div><span>家属</span><strong th:text="${patient.familyUserName ?: '未绑定'}">家属</strong></div>
+            <div><span>监护人</span><strong th:text="${patient.guardianName}">监护人</strong></div>
+            <div><span>电话</span><strong th:text="${patient.phone}">电话</strong></div>
+        </div>
+    </section>
+    <div class="row g-4">
+        <div class="col-lg-6"><section class="content-section"><h2>随访计划</h2><table class="table table-hover align-middle"><tr th:each="p : ${plans}"><td th:text="${p.planDate}">日期</td><td th:text="${p.followupTypeLabel}">方式</td><td th:text="${p.effectiveStatusLabel}">状态</td></tr></table></section></div>
+        <div class="col-lg-6"><section class="content-section"><h2>康复评估趋势</h2><table class="table table-hover align-middle"><tr th:each="e : ${evaluations}"><td th:text="${e.evaluationDate}">日期</td><td th:text="${e.totalScore}">分数</td><td th:text="${e.evaluationLevel}">等级</td></tr></table></section></div>
+        <div class="col-lg-7"><section class="content-section"><h2>历史随访记录</h2><table class="table table-hover align-middle"><tr th:each="r : ${records}"><td th:text="${r.followupDate}">日期</td><td th:text="${r.followupResult}">结果</td><td th:text="${r.nextAdvice}">建议</td></tr></table></section></div>
+        <div class="col-lg-5"><section class="content-section"><h2>家属反馈</h2><table class="table table-hover align-middle"><tr th:each="f : ${feedbacks}"><td th:text="${f.feedbackDate}">日期</td><td th:text="${f.moodDescription}">情绪</td></tr></table></section></div>
+    </div>
+</main>
+</div>
+<div th:replace="~{fragments/scripts :: scripts}"></div>
+</body>
+</html>

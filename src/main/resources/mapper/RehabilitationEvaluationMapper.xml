@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "https://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.example.mental.mapper.RehabilitationEvaluationMapper">
+    <sql id="evalColumns">
+        re.*, p.name AS patient_name, u.real_name AS medical_name
+    </sql>
+
+    <select id="findById" resultType="RehabilitationEvaluation">
+        SELECT <include refid="evalColumns"/>
+        FROM rehabilitation_evaluation re
+        JOIN patient p ON re.patient_id = p.id AND p.deleted = 0
+        JOIN sys_user u ON re.medical_id = u.id
+        WHERE re.id = #{id}
+    </select>
+
+    <select id="findAll" resultType="RehabilitationEvaluation">
+        SELECT <include refid="evalColumns"/>
+        FROM rehabilitation_evaluation re
+        JOIN patient p ON re.patient_id = p.id AND p.deleted = 0
+        JOIN sys_user u ON re.medical_id = u.id
+        <where>
+            <if test="patientId != null">AND re.patient_id = #{patientId}</if>
+            <if test="medicalId != null">AND re.medical_id = #{medicalId}</if>
+        </where>
+        ORDER BY re.evaluation_date DESC, re.id DESC
+    </select>
+
+    <insert id="insert" parameterType="RehabilitationEvaluation" useGeneratedKeys="true" keyProperty="id">
+        INSERT INTO rehabilitation_evaluation
+        (patient_id, medical_id, evaluation_date, self_care_score, social_function_score,
+         medication_compliance_score, emotional_stability_score, total_score, evaluation_level, suggestion)
+        VALUES
+        (#{patientId}, #{medicalId}, #{evaluationDate}, #{selfCareScore}, #{socialFunctionScore},
+         #{medicationComplianceScore}, #{emotionalStabilityScore}, #{totalScore}, #{evaluationLevel}, #{suggestion})
+    </insert>
+</mapper>

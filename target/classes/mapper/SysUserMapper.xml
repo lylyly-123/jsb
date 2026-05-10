@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "https://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.example.mental.mapper.SysUserMapper">
+    <select id="findById" resultType="SysUser">
+        SELECT * FROM sys_user WHERE id = #{id}
+    </select>
+
+    <select id="findByUsername" resultType="SysUser">
+        SELECT * FROM sys_user WHERE username = #{username}
+    </select>
+
+    <select id="findAll" resultType="SysUser">
+        SELECT * FROM sys_user
+        <where>
+            <if test="role != null and role != ''">role = #{role}</if>
+        </where>
+        ORDER BY id ASC
+    </select>
+
+    <select id="findByRole" resultType="SysUser">
+        SELECT * FROM sys_user WHERE role = #{role} AND status = 1 ORDER BY real_name ASC
+    </select>
+
+    <select id="countByUsername" resultType="int">
+        SELECT COUNT(*) FROM sys_user
+        WHERE username = #{username}
+        <if test="excludeId != null">AND id != #{excludeId}</if>
+    </select>
+
+    <insert id="insert" parameterType="SysUser" useGeneratedKeys="true" keyProperty="id">
+        INSERT INTO sys_user (username, password_hash, real_name, role, phone, email, status)
+        VALUES (#{username}, #{passwordHash}, #{realName}, #{role}, #{phone}, #{email}, #{status})
+    </insert>
+
+    <update id="update" parameterType="SysUser">
+        UPDATE sys_user
+        SET real_name = #{realName},
+            role = #{role},
+            phone = #{phone},
+            email = #{email},
+            status = #{status}
+        <if test="passwordHash != null and passwordHash != ''">
+            , password_hash = #{passwordHash}
+        </if>
+        WHERE id = #{id}
+    </update>
+
+    <update id="updateStatus">
+        UPDATE sys_user SET status = #{status} WHERE id = #{id}
+    </update>
+
+    <delete id="deleteById">
+        DELETE FROM sys_user WHERE id = #{id}
+    </delete>
+</mapper>

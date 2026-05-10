@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "https://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.example.mental.mapper.FamilyFeedbackMapper">
+    <select id="findAll" resultType="FamilyFeedback">
+        SELECT ff.*, p.name AS patient_name, u.real_name AS family_name
+        FROM family_feedback ff
+        JOIN patient p ON ff.patient_id = p.id AND p.deleted = 0
+        JOIN sys_user u ON ff.family_user_id = u.id
+        <where>
+            <if test="patientId != null">AND ff.patient_id = #{patientId}</if>
+            <if test="medicalId != null">AND p.responsible_medical_id = #{medicalId}</if>
+            <if test="familyUserId != null">AND ff.family_user_id = #{familyUserId}</if>
+        </where>
+        ORDER BY ff.feedback_date DESC, ff.id DESC
+    </select>
+
+    <insert id="insert" parameterType="FamilyFeedback" useGeneratedKeys="true" keyProperty="id">
+        INSERT INTO family_feedback
+        (patient_id, family_user_id, feedback_date, mood_description, medication_feedback, sleep_feedback,
+         abnormal_description, other_feedback)
+        VALUES
+        (#{patientId}, #{familyUserId}, #{feedbackDate}, #{moodDescription}, #{medicationFeedback}, #{sleepFeedback},
+         #{abnormalDescription}, #{otherFeedback})
+    </insert>
+</mapper>

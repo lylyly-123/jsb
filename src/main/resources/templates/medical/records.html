@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="zh-CN" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/head :: head('随访记录')}"></head>
+<body>
+<div th:replace="~{fragments/navbar :: navbar}"></div>
+<div th:replace="~{fragments/sidebar :: mobileSidebar('records')}"></div>
+<div class="app-wrapper">
+    <div th:replace="~{fragments/sidebar :: sidebar('records')}"></div>
+    <main class="container-fluid page-shell app-main">
+    <div th:replace="~{fragments/layout :: alerts}"></div>
+    <div class="page-heading"><div><h1>随访记录</h1><p>按患者和日期范围查询历史随访记录。</p></div></div>
+    <section class="content-section">
+        <form class="row g-2 filter-form" method="get" th:action="@{/medical/records}">
+            <div class="col-md-3"><select class="form-select" name="patientId"><option value="">全部患者</option><option th:each="p : ${patients}" th:value="${p.id}" th:text="${p.name}" th:selected="${patientId == p.id}"></option></select></div>
+            <div class="col-md-2"><input class="form-control" type="date" name="startDate" th:value="${startDate}"></div>
+            <div class="col-md-2"><input class="form-control" type="date" name="endDate" th:value="${endDate}"></div>
+            <div class="col-auto"><button class="btn btn-primary">查询</button></div>
+        </form>
+        <div class="table-responsive mt-3">
+            <table class="table table-hover align-middle">
+                <thead><tr><th>患者</th><th>日期</th><th>情绪</th><th>服药</th><th>睡眠</th><th>异常行为</th><th>结果</th><th>建议</th></tr></thead>
+                <tbody><tr th:each="r : ${records}"><td th:text="${r.patientName}">患者</td><td th:text="${r.followupDate}">日期</td><td th:text="${r.moodStatus}">情绪</td><td th:text="${r.medicationStatus}">服药</td><td th:text="${r.sleepStatus}">睡眠</td><td th:text="${r.abnormalBehavior}">异常</td><td th:text="${r.followupResult}">结果</td><td th:text="${r.nextAdvice}">建议</td></tr></tbody>
+            </table>
+        </div>
+    </section>
+</main>
+</div>
+<div th:replace="~{fragments/scripts :: scripts}"></div>
+</body>
+</html>

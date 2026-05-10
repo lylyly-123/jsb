@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="zh-CN" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/head :: head('康复评估')}"></head>
+<body>
+<div th:replace="~{fragments/navbar :: navbar}"></div>
+<div th:replace="~{fragments/sidebar :: mobileSidebar('evaluations')}"></div>
+<div class="app-wrapper">
+    <div th:replace="~{fragments/sidebar :: sidebar('evaluations')}"></div>
+    <main class="container-fluid page-shell app-main">
+    <div th:replace="~{fragments/layout :: alerts}"></div>
+    <div class="page-heading"><div><h1>康复评估</h1><p>总分与等级由系统自动计算。</p></div></div>
+    <section class="content-section">
+        <form class="row g-2 filter-form" method="get" th:action="@{/medical/evaluations}">
+            <div class="col-md-3"><select class="form-select" name="patientId"><option value="">全部患者</option><option th:each="p : ${patients}" th:value="${p.id}" th:text="${p.name}" th:selected="${patientId == p.id}"></option></select></div>
+            <div class="col-auto"><button class="btn btn-primary">查询</button></div>
+        </form>
+        <div class="table-responsive mt-3"><table class="table table-hover align-middle"><thead><tr><th>患者</th><th>日期</th><th>自理</th><th>社会功能</th><th>服药依从</th><th>情绪稳定</th><th>总分</th><th>等级</th><th>建议</th></tr></thead><tbody><tr th:each="e : ${evaluations}"><td th:text="${e.patientName}">患者</td><td th:text="${e.evaluationDate}">日期</td><td th:text="${e.selfCareScore}">0</td><td th:text="${e.socialFunctionScore}">0</td><td th:text="${e.medicationComplianceScore}">0</td><td th:text="${e.emotionalStabilityScore}">0</td><td class="fw-bold" th:text="${e.totalScore}">0</td><td><span class="badge text-bg-primary" th:text="${e.evaluationLevel}">等级</span></td><td th:text="${e.suggestion}">建议</td></tr></tbody></table></div>
+    </section>
+</main>
+</div>
+<div th:replace="~{fragments/scripts :: scripts}"></div>
+</body>
+</html>

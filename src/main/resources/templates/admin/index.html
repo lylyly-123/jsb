@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="zh-CN" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/head :: head('管理员首页')}"></head>
+<body>
+<div th:replace="~{fragments/navbar :: navbar}"></div>
+<div th:replace="~{fragments/sidebar :: mobileSidebar('index')}"></div>
+<div class="app-wrapper">
+    <div th:replace="~{fragments/sidebar :: sidebar('index')}"></div>
+    <main class="container-fluid page-shell app-main">
+    <div th:replace="~{fragments/layout :: alerts}"></div>
+    <div class="page-heading">
+        <div>
+            <h1>管理员首页</h1>
+            <p>查看全院患者、随访计划和异常提醒。</p>
+        </div>
+        <a class="btn btn-outline-primary" th:href="@{/admin/statistics}">统计分析</a>
+    </div>
+    <div class="metric-grid">
+        <div class="metric-card"><span>患者总数</span><strong th:text="${stats.patientTotal}">0</strong></div>
+        <div class="metric-card danger"><span>高风险患者</span><strong th:text="${stats.highRiskCount}">0</strong></div>
+        <div class="metric-card"><span>待随访计划</span><strong th:text="${stats.pendingPlanCount}">0</strong></div>
+        <div class="metric-card warning"><span>逾期随访</span><strong th:text="${stats.overduePlanCount}">0</strong></div>
+    </div>
+    <section class="content-section">
+        <div class="section-title">
+            <h2>近期待随访提醒</h2>
+            <a th:href="@{/admin/plans}">查看全部</a>
+        </div>
+        <div class="table-responsive">
+            <table class="table table-hover align-middle">
+                <thead><tr><th>患者</th><th>负责医护</th><th>日期</th><th>方式</th><th>状态</th><th>内容</th></tr></thead>
+                <tbody>
+                <tr th:each="plan : ${plans}" th:classappend="${plan.overdue} ? 'table-warning'">
+                    <td th:text="${plan.patientName}">患者</td>
+                    <td th:text="${plan.medicalName}">医护</td>
+                    <td th:text="${plan.planDate}">2026-01-01</td>
+                    <td th:text="${plan.followupTypeLabel}">电话随访</td>
+                    <td><span class="badge status-badge" th:text="${plan.effectiveStatusLabel}">待随访</span></td>
+                    <td th:text="${plan.planContent}">内容</td>
+                </tr>
+                <tr th:if="${#lists.isEmpty(plans)}"><td colspan="6" class="text-center text-muted">暂无待随访计划</td></tr>
+                </tbody>
+            </table>
+        </div>
+    </section>
+</main>
+</div>
+<div th:replace="~{fragments/scripts :: scripts}"></div>
+</body>
+</html>
